@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import { type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'যোগাযোগ · ডিআইইউ এমসিটি' : 'Contact · DIU MCT'}
+  description={isBn
+    ? 'ড্যাফোডিল স্মার্ট সিটি ক্যাম্পাস ঠিকানা, ভর্তি অফিসের ইমেইল এবং অফিসিয়াল যোগাযোগ ও দিকনির্দেশনা।'
+    : 'Campus location at Daffodil Smart City, admissions email, and official DIU MCT contact and layout links.'}
+  routeSuffix="/contact/"
+  activeNav="contact"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'যোগাযোগ' : 'Contact & Campus Location'}
+    lead={isBn
+      ? 'ড্যাফোডিল স্মার্ট সিটি, বিরুলিয়া, সাভার, ঢাকা — বিভাগীয় ও ভর্তি সংক্রান্ত অফিসিয়াল যোগাযোগ।'
+      : 'Campus location, admissions contact, and official DIU MCT department directions.'}
+    crumbs={[{ label: copy.nav.contact }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'ক্যাম্পাস ঠিকানা' : 'Campus Address'}</span>
+          <h2>{copy.department}</h2>
+          <p>{copy.faculty} · {copy.university}</p>
+          <p class="muted">
+            {isBn
+              ? 'ড্যাফোডিল স্মার্ট সিটি, বিরুলিয়া, সাভার, ঢাকা।'
+              : 'Daffodil Smart City, Birulia, Savar, Dhaka.'}
+          </p>
+          <p class="muted" style="font-size: 0.9rem;">
+            {isBn
+              ? 'ক্যাম্পাসে ল্যাবের অবস্থান ও রুম নম্বর নিশ্চিত করতে অফিসিয়াল লেআউট প্ল্যান ও যোগাযোগ পেজ দেখুন।'
+              : 'Check the official DIU contact page and department layout plan for current building and room wayfinding.'}
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href={site.officialLinks.contactUs} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'অফিসিয়াল যোগাযোগ পেজ (EN) ↗' : 'Official MCT Contact Page ↗'}
+            </a>
+            <a class="btn btn-secondary btn-sm" href={site.officialLinks.layoutPlan} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'লেআউট প্ল্যান (EN) ↗' : 'Layout Plan ↗'}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'ভর্তি ও সাধারণ তথ্য' : 'Admissions & Inquiries'}</span>
+          <h2>{isBn ? 'ভর্তি অফিস যোগাযোগ' : 'Admissions Office'}</h2>
+          <p class="muted">
+            {isBn
+              ? 'নতুন ভর্তি, যোগ্যতা, স্কলারশিপ এবং আবেদন সংক্রান্ত প্রশ্নের জন্য ডিআইইউ ভর্তি অফিসের প্রকাশিত ইমেইল ও পোর্টাল ব্যবহার করুন।'
+              : 'For new applications, intake deadlines, and fee inquiries, contact the official DIU Admissions office.'}
+          </p>
+          <p>
+            <strong>{isBn ? 'ইমেইল:' : 'Email:'}</strong>{' '}
+            <a href={`mailto:${copy.footer.admissionsEmail}`}>{copy.footer.admissionsEmail}</a>
+          </p>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href={site.officialLinks.admissionPortal} target="_blank" rel="noopener noreferrer">
+              {copy.applyNow} ↗
+            </a>
+            <a
+              class="btn btn-secondary btn-sm"
+              href="https://maps.google.com/?q=Daffodil+Smart+City+Birulia+Savar+Dhaka"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isBn ? 'মানচিত্রে অবস্থান দেখুন ↗' : 'Open Campus in Maps ↗'}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

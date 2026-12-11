@@ -1,0 +1,482 @@
+---
+import { sitePath } from '../../lib/i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import labs from '../../data/labs.json';
+import notices from '../../data/notices.json';
+import news from '../../data/news.json';
+import events from '../../data/events.json';
+import { formatDateDhaka, isUpcomingEvent, localePath, t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const copy = site[lang];
+const isBn = lang === 'bn';
+
+const primaryLab = labs.find((l) => l.id === 'game-ar-vr-lab') || labs[0];
+const secondaryLabs = labs
+  .filter((l) => ['3d-animation-lab-1', 'professional-development-lab', 'innovation-lab', 'film-studio-media-lab'].includes(l.id));
+const latestNotices = [...notices].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 4);
+const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date));
+const leadNews = sortedNews[0];
+const otherNews = sortedNews.slice(1, 3);
+const upcomingEvents = events.filter((e) => isUpcomingEvent(e.date));
+const pastEvents = events.filter((e) => !isUpcomingEvent(e.date)).sort((a, b) => b.date.localeCompare(a.date));
+
+const studyAreas = [
+  {
+    title: isBn ? 'থ্রিডি অ্যানিমেশন ও ভিএফএক্স' : '3D Animation & VFX',
+    desc: isBn
+      ? 'মডেলিং, রিগিং, ক্যারেক্টার অ্যানিমেশন ও রেন্ডারিং।'
+      : '3D modeling, character rigging, animation, and rendering.'
+  },
+  {
+    title: isBn ? 'ভিজ্যুয়াল আর্টস ও কমিউনিকেশন' : 'Visual Arts & Communication',
+    desc: isBn
+      ? 'গ্রাফিক ডিজাইন, ইলাস্ট্রেশন ও ভিজ্যুয়াল স্টোরিটেলিং।'
+      : 'Graphic design, illustration, and visual storytelling.'
+  },
+  {
+    title: isBn ? 'গেম ডিজাইন ও ডেভেলপমেন্ট' : 'Game Design & Development',
+    desc: isBn
+      ? 'ইন্টারঅ্যাক্টিভ গেম মেকানিক্স ও এআর/ভিআর প্রোটোটাইপিং।'
+      : 'Interactive game systems, engines, and AR/VR media.'
+  },
+  {
+    title: isBn ? 'ফিল্ম ও মিডিয়া' : 'Film & Media',
+    desc: isBn
+      ? 'সিনেমাটোগ্রাফি, স্টুডিও প্রোডাকশন ও ডিজিটাল এডিটিং।'
+      : 'Cinematography, studio production, and media editing.'
+  }
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn
+    ? 'মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগ · ডিআইইউ'
+    : 'Department of Multimedia & Creative Technology · DIU'}
+  description={isBn
+    ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি (MCT) বিভাগের বি.এসসি. প্রোগ্রাম, ল্যাব, নোটিশ ও ভর্তি তথ্য।'
+    : 'B.Sc. in Multimedia & Creative Technology at Daffodil International University: studios, notices, faculty, and admissions.'}
+  routeSuffix="/"
+  activeNav="home"
+  preloadHero={true}
+>
+  <!-- 1. Hero with Full Uncropped MCT Banner -->
+  <section class="home-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow hero-stagger">{copy.department}</span>
+        <h1 class="hero-headline hero-stagger hero-stagger-2">{copy.tagline}</h1>
+        <p class="hero-lead hero-stagger hero-stagger-3">
+          {isBn
+            ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির ফ্যাকাল্টি অব সায়েন্স অ্যান্ড ইনফরমেশন টেকনোলজির (FSIT) অধীনে চার বছর মেয়াদি ১৪৭ ক্রেডিটের বি.এসসি. প্রোগ্রাম।'
+            : 'A four-year, 147-credit B.Sc. program under the Faculty of Science and Information Technology (FSIT) at Daffodil International University.'}
+        </p>
+        <div class="hero-actions hero-stagger hero-stagger-3">
+          <a class="btn btn-primary" href={localePath(lang, '/academics/')}>
+            <span>{isBn ? 'প্রোগ্রাম সম্পর্কে জানুন' : 'Explore the Program'}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn btn-secondary" href={localePath(lang, '/notices/')}>
+            {isBn ? 'নোটিশ দেখুন' : 'View Notices'}
+          </a>
+        </div>
+      </div>
+
+      <figure class="hero-banner-figure hero-banner-fade">
+        <div class="hero-banner-frame">
+          <img
+            src={sitePath('/images/mct-hero-banner.webp')}
+            width="1024"
+            height="512"
+            alt={isBn
+              ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি — মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি (MCT) বিভাগের পরিচিতি ব্যানার'
+              : 'Daffodil International University — Department of Multimedia & Creative Technology (MCT) illustrated banner'}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+        <figcaption class="hero-credit">
+          {isBn ? 'ব্যানার: ডিআইইউ এমসিটি বিভাগ' : 'Banner: Department of Multimedia & Creative Technology, DIU'}
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Student Shortcuts (overlaps hero on desktop) -->
+  <section class="shortcuts-wrap" aria-label={isBn ? 'শিক্ষার্থীদের দ্রুত লিংক' : 'Student quick links'}>
+    <div class="container">
+      <div class="shortcuts-bar">
+        <a class="shortcut-item" href={site.officialLinks.routineSheet} target="_blank" rel="noopener noreferrer">
+          <span class="shortcut-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </span>
+          <span>
+            <span class="shortcut-title">{isBn ? 'ক্লাস রুটিন ↗' : 'Class Routine ↗'}</span>
+            <span class="shortcut-sub">{isBn ? 'ফল ২০২৬ সময়সূচি (EN)' : 'Fall 2026 schedule'}</span>
+          </span>
+        </a>
+
+        <a class="shortcut-item" href={site.officialLinks.studentPortal} target="_blank" rel="noopener noreferrer">
+          <span class="shortcut-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </span>
+          <span>
+            <span class="shortcut-title">{isBn ? 'স্টুডেন্ট পোর্টাল ↗' : 'Student Portal ↗'}</span>
+            <span class="shortcut-sub">{isBn ? 'রেজিস্ট্রেশন ও ফলাফল (EN)' : 'Registration & results'}</span>
+          </span>
+        </a>
+
+        <a class="shortcut-item" href={site.officialLinks.elearn} target="_blank" rel="noopener noreferrer">
+          <span class="shortcut-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </span>
+          <span>
+            <span class="shortcut-title">{isBn ? 'ডিআইইউ ই-লার্ন ↗' : 'DIU e-Learn ↗'}</span>
+            <span class="shortcut-sub">{isBn ? 'কোর্স উপকরণ ও BLC (EN)' : 'Course materials & BLC'}</span>
+          </span>
+        </a>
+
+        <a class="shortcut-item" href={site.officialLinks.library} target="_blank" rel="noopener noreferrer">
+          <span class="shortcut-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </span>
+          <span>
+            <span class="shortcut-title">{isBn ? 'ডিআইইউ লাইব্রেরি ↗' : 'DIU Library ↗'}</span>
+            <span class="shortcut-sub">{isBn ? 'ডিজিটাল জার্নাল ও ক্যাটালগ (EN)' : 'Catalog & digital journals'}</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Academics: Editorial Split + Study Areas -->
+  <section class="section">
+    <div class="container">
+      <div class="split-grid" style="margin-bottom: 2.5rem;">
+        <div data-reveal="split-left" style="--stagger-index: 0;">
+          <span class="eyebrow">{isBn ? 'একাডেমিক প্রোগ্রাম' : 'Academics'}</span>
+          <h2>{isBn ? 'বি.এসসি. ইন মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি' : 'B.Sc. in Multimedia & Creative Technology'}</h2>
+          <p class="muted" style="font-size: 1.02rem;">
+            {isBn
+              ? 'ভিজ্যুয়াল নকশা, থ্রিডি অ্যানিমেশন, গেম ডেভেলপমেন্ট এবং ইন্টারঅ্যাক্টিভ কম্পিউটিংয়ের সমন্বয়ে হাতে-কলমে স্টুডিও শিক্ষা।'
+              : 'Studio-led undergraduate study combining visual storytelling, 3D production, game systems, UI/UX, and AR/VR prototyping.'}
+          </p>
+
+          <div class="inline-facts">
+            <div>
+              <div class="inline-fact-value">{isBn ? '৪ বছর' : '4 Years'}</div>
+              <div class="inline-fact-label">{isBn ? 'প্রকাশিত মেয়াদ' : 'Published duration'}</div>
+            </div>
+            <div>
+              <div class="inline-fact-value">{isBn ? '১৪৭ ক্রেডিট' : '147 Credits'}</div>
+              <div class="inline-fact-label">{isBn ? 'মোট ডিগ্রি ক্রেডিট' : 'Total published credits'}</div>
+            </div>
+          </div>
+
+          <a class="btn btn-primary" href={localePath(lang, '/academics/')}>
+            <span>{isBn ? 'একাডেমিক বিবরণ দেখুন' : 'Explore Academics'}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <figure style="margin: 0;" data-reveal="split-right" style="--stagger-index: 0;">
+          <div class="split-media">
+            <img
+              src={sitePath('/images/professional-development.webp')}
+              width="950"
+              height="633"
+              alt={isBn
+                ? 'প্রফেশনাল ডেভেলপমেন্ট ল্যাবে এমসিটি শিক্ষার্থীরা দলগত কাজে ব্যস্ত'
+                : 'MCT students collaborating in the Professional Development Lab'}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="photo-credit">
+            {isBn ? 'প্রফেশনাল ডেভেলপমেন্ট ল্যাব · ডিআইইউ এমসিটি' : 'Professional Development Lab · DIU MCT'}
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="grid grid-4">
+        {studyAreas.map((area, idx) => (
+          <a
+            class="academic-card"
+            href={localePath(lang, '/academics/')}
+            data-reveal="up"
+            style={`--stagger-index: ${idx};`}
+          >
+            <div class="academic-card-body">
+              <h3>{area.title}</h3>
+              <p class="muted" style="font-size: 0.9rem; margin-bottom: 0;">{area.desc}</p>
+            </div>
+            <div class="academic-card-footer">
+              <span class="academic-card-pill">{isBn ? 'বি.এসসি. ক্ষেত্র' : 'Study Area'}</span>
+              <span class="academic-card-arrow" aria-hidden="true">→</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Labs: Dark-Surface Feature Split + Compact Facility Cards -->
+  <section class="dark-band">
+    <div class="container">
+      <div class="split-grid split-grid-reverse" style="margin-bottom: 2.5rem;">
+        <figure style="margin: 0;" data-reveal="split-right" style="--stagger-index: 0;">
+          <div class="split-media">
+            <img
+              src={sitePath(primaryLab.image || '/images/game-lab.webp')}
+              width={primaryLab.width || 950}
+              height={primaryLab.height || 633}
+              alt={t(primaryLab.alt, lang)}
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <figcaption class="photo-credit" style="color: var(--dark-band-muted);">
+            {t(primaryLab.name, lang)} · {t(primaryLab.location, lang)}
+          </figcaption>
+        </figure>
+
+        <div data-reveal="split-left" style="--stagger-index: 0;">
+          <span class="eyebrow">{isBn ? 'ল্যাব ও স্টুডিও' : 'Labs & Studios'}</span>
+          <h2>{isBn ? 'সাতটি বিশেষায়িত স্টুডিও ও ল্যাব সুবিধা' : 'Seven Specialized Studio & Lab Facilities'}</h2>
+          <p class="muted" style="font-size: 1.02rem;">
+            {isBn
+              ? 'নলেজ টাওয়ার, বনমায়া এবং জিম বিল্ডিংয়ে থ্রিডি অ্যানিমেশন, গেম ও এআর/ভিআর, ভিজ্যুয়াল আর্টস এবং ফিল্ম প্রোডাকশনের জন্য নিবেদিত ল্যাব।'
+              : 'Dedicated spaces across Knowledge Tower, Bonomaya, and the Gym Building for 3D animation, game & AR/VR development, visual arts, and studio production.'}
+          </p>
+          <div style="margin-top: 1.5rem;">
+            <a class="btn btn-outline-light" href={localePath(lang, '/labs/')}>
+              <span>{isBn ? '৭টি ল্যাব দেখুন' : 'Explore All 7 Labs'}</span>
+              <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-4">
+        {secondaryLabs.map((lab, idx) => (
+          <article class="dark-card" data-reveal="up" style={`--stagger-index: ${idx};`}>
+            <span style="font-size: 0.78rem; color: var(--dark-band-accent); font-weight: 600;">
+              {t(lab.location, lang)}
+            </span>
+            <h3 style="font-size: 1.05rem;">{t(lab.name, lang)}</h3>
+            <p class="muted" style="font-size: 0.875rem; margin-bottom: 0.25rem;">
+              {t(lab.summary, lang)}
+            </p>
+            <a
+              class="link-arrow link-arrow-compact"
+              href={lab.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style="margin-top: auto; font-size: 0.85rem;"
+            >
+              <span>{isBn ? 'অফিসিয়াল পেজ' : 'Official page'}</span>
+              <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Latest Notices: Scannable Rows -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal="left" style="--stagger-index: 0;">
+        <div>
+          <span class="eyebrow">{isBn ? 'সর্বশেষ বিজ্ঞপ্তি' : 'Latest Notices'}</span>
+          <h2>{isBn ? 'বিভাগীয় নোটিশ বোর্ড' : 'Department Notice Board'}</h2>
+        </div>
+        <a class="link-arrow" href={localePath(lang, '/notices/')}>
+          <span>{isBn ? 'সব নোটিশ দেখুন' : 'View All Notices'}</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="notice-rows" data-reveal="up" style="--stagger-index: 1;">
+        {latestNotices.map((item) => (
+          <article class="notice-row">
+            <div class="notice-date-col">
+              <span class="badge">{item.category}</span>
+              <time class="muted" datetime={item.date} style="font-size: 0.85rem; font-weight: 600;">
+                {formatDateDhaka(item.date, lang)}
+              </time>
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.25rem;">{t(item.title, lang)}</h3>
+              <p class="muted" style="margin-bottom: 0; font-size: 0.92rem;">{t(item.summary, lang)}</p>
+            </div>
+            <div>
+              <a
+                class="link-arrow link-arrow-compact"
+                href={item.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="font-size: 0.875rem; white-space: nowrap;"
+              >
+                <span>{isBn ? 'অফিসিয়াল লিংক' : 'Official notice'}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. News & Events -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="section-header" data-reveal="left" style="--stagger-index: 0;">
+        <div>
+          <span class="eyebrow">{isBn ? 'সংবাদ ও ইভেন্ট' : 'News & Events'}</span>
+          <h2>{isBn ? 'সাম্প্রতিক সংবাদ ও কার্যক্রম' : 'Stories & Department Events'}</h2>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <a class="link-arrow" href={localePath(lang, '/news/')}>
+            <span>{copy.nav.news}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="link-arrow" href={localePath(lang, '/events/')}>
+            <span>{copy.nav.events}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="news-events-grid">
+        <div style="display: grid; gap: 1.25rem;">
+          {leadNews && (
+            <article class="card" data-reveal="up" style="--stagger-index: 0;">
+              {leadNews.image && (
+                <div class="card-media" style="aspect-ratio: 1150 / 385;">
+                  <img
+                    src={sitePath(leadNews.image)}
+                    width={leadNews.width || 1150}
+                    height={leadNews.height || 385}
+                    alt={leadNews.alt ? t(leadNews.alt, lang) : t(leadNews.title, lang)}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              )}
+              <div class="card-meta">
+                <span class="badge">{t(leadNews.tag, lang)}</span>
+                <time datetime={leadNews.date}>{formatDateDhaka(leadNews.date, lang)}</time>
+              </div>
+              <h3>{t(leadNews.title, lang)}</h3>
+              <p class="muted" style="font-size: 0.93rem;">{t(leadNews.summary, lang)}</p>
+              <div class="card-actions">
+                <a class="link-arrow link-arrow-compact" href={leadNews.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{t(leadNews.sourceLabel, lang)}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          )}
+
+          <div class="grid grid-2">
+            {otherNews.map((story, idx) => (
+              <article class="card" data-reveal="up" style={`--stagger-index: ${idx + 1};`}>
+                <div class="card-meta">
+                  <span class="badge">{t(story.tag, lang)}</span>
+                  <time datetime={story.date}>{formatDateDhaka(story.date, lang)}</time>
+                </div>
+                <h3 style="font-size: 1.02rem;">{t(story.title, lang)}</h3>
+                <p class="muted" style="font-size: 0.88rem;">{t(story.summary, lang)}</p>
+                <div class="card-actions">
+                  <a class="link-arrow link-arrow-compact" href={story.sourceUrl} target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem;">
+                    <span>{t(story.sourceLabel, lang)}</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div style="display: grid; gap: 1rem;">
+          <div class="callout" data-reveal="up" style="--stagger-index: 0;">
+            <span class="badge" style="margin-bottom: 0.5rem;">
+              {isBn ? 'আসন্ন ইভেন্ট' : 'Upcoming Events'}
+            </span>
+            {upcomingEvents.length > 0 ? (
+              upcomingEvents.map((ev) => (
+                <div>
+                  <h3>{t(ev.title, lang)}</h3>
+                  <p class="muted" style="font-size: 0.9rem;">{formatDateDhaka(ev.date, lang)}</p>
+                </div>
+              ))
+            ) : (
+              <p class="muted" style="font-size: 0.92rem; margin-bottom: 0;">
+                {isBn
+                  ? 'এই মুহূর্তে কোনো যাচাইকৃত আসন্ন ইভেন্ট নেই। নতুন ঘোষণার জন্য অফিসিয়াল ইভেন্ট পেজ দেখুন।'
+                  : 'No verified upcoming events are scheduled right now. Check official DIU channels for upcoming dates.'}
+              </p>
+            )}
+          </div>
+
+          {pastEvents.map((ev, idx) => (
+            <article class="event-row-card" data-reveal="up" style={`--stagger-index: ${idx + 1};`}>
+              <div class="event-date-box">
+                <div style="font-size: 0.72rem; text-transform: uppercase;">
+                  {isBn ? 'সম্পন্ন' : 'Past'}
+                </div>
+                <div style="font-size: 0.85rem; margin-top: 0.15rem;">
+                  {formatDateDhaka(ev.date, lang)}
+                </div>
+              </div>
+              <div>
+                <h3 style="font-size: 1.02rem; margin-bottom: 0.25rem;">{t(ev.title, lang)}</h3>
+                <p class="muted" style="font-size: 0.875rem; margin-bottom: 0.45rem;">
+                  {t(ev.summary, lang)}
+                </p>
+                <a class="link-arrow link-arrow-compact" href={ev.sourceUrl} target="_blank" rel="noopener noreferrer" style="font-size: 0.85rem;">
+                  <span>{t(ev.sourceLabel, lang)}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Admissions CTA Band -->
+  <section class="dark-band" style="padding-block: 3.5rem;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 0; align-items: center;" data-reveal="left" style="--stagger-index: 0;">
+        <div style="max-width: 60ch;">
+          <span class="eyebrow">{isBn ? 'ভর্তি তথ্য' : 'Admissions'}</span>
+          <h2>{isBn ? 'বি.এসসি. ইন এমসিটি প্রোগ্রামে আবেদন করুন' : 'Ready to Start at DIU MCT?'}</h2>
+          <p class="muted" style="margin-bottom: 0;">
+            {isBn
+              ? 'ভর্তির যোগ্যতা, ফি রেফারেন্স ও স্কলারশিপ দেখে সরাসরি ডিআইইউ অফিসিয়াল অ্যাডমিশন পোর্টালে আবেদন করুন।'
+              : 'Review published eligibility pathways and fee references, then apply directly on the official DIU admissions portal.'}
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+          <a class="btn btn-primary" href={site.officialLinks.admissionPortal} target="_blank" rel="noopener noreferrer">
+            <span>{copy.applyNow}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="btn btn-outline-light" href={localePath(lang, '/admissions/')}>
+            {isBn ? 'ভর্তির বিস্তারিত' : 'Admissions Guide'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

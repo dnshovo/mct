@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import notices from '../../data/notices.json';
+import { formatDateDhaka, t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+
+const sortedNotices = [...notices].sort((a, b) => b.date.localeCompare(a.date));
+const terms = [...new Set(sortedNotices.map((n) => n.term))];
+const categories = [...new Set(sortedNotices.map((n) => n.category))];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'নোটিশ বোর্ড · ডিআইইউ এমসিটি' : 'Notices · DIU MCT'}
+  description={isBn
+    ? 'এমসিটি বিভাগের পরীক্ষা, একাডেমিক, ডিফেন্স এবং ক্লাস রুটিন সংক্রান্ত তারিখযুক্ত নোটিশ অনুসন্ধান ও ফিল্টার করুন।'
+    : 'Search and filter dated academic, examination, defense, and class schedule notices from the DIU MCT department.'}
+  routeSuffix="/notices/"
+  activeNav="notices"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'নোটিশ বোর্ড' : 'Department Notices'}
+    lead={isBn
+      ? 'প্রকাশের তারিখ অনুযায়ী সাজানো বিভাগীয় বিজ্ঞপ্তি। শিরোনাম, সেমিস্টার বা ধরন দিয়ে ফিল্টার করুন।'
+      : 'Dated departmental notices sorted newest first. Search by keyword or filter by term and category.'}
+    crumbs={[
+      { label: copy.nav.updates },
+      { label: copy.nav.notices }
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <form class="filter-bar" id="notice-filter-form" onsubmit="return false;">
+        <div class="field">
+          <label for="notice-search">{isBn ? 'নোটিশ খুঁজুন' : 'Search notices'}</label>
+          <input
+            id="notice-search"
+            type="search"
+            placeholder={isBn ? 'যেমন: ডিফেন্স, রুটিন, মিডটার্ম...' : 'e.g. defense, routine, midterm...'}
+          />
+        </div>
+
+        <div class="field">
+          <label for="notice-term">{isBn ? 'সেমিস্টার' : 'Term'}</label>
+          <select id="notice-term">
+            <option value="all">{isBn ? 'সব সেমিস্টার' : 'All terms'}</option>
+            {terms.map((term) => (
+              <option value={term}>{term}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="notice-category">{isBn ? 'বিভাগ / ধরন' : 'Category'}</label>
+          <select id="notice-category">
+            <option value="all">{isBn ? 'সব ধরন' : 'All categories'}</option>
+            {categories.map((cat) => (
+              <option value={cat}>{cat}</option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <button type="button" id="notice-reset" class="btn btn-secondary">
+            {isBn ? 'রিসেট' : 'Reset'}
+          </button>
+        </div>
+      </form>
+
+      <p
+        id="notice-count"
+        class="muted"
+        role="status"
+        aria-live="polite"
+        data-template-en="{n} notice(s) shown"
+        data-template-bn="মোট {n}টি নোটিশ প্রদর্শিত হচ্ছে"
+        data-lang={lang}
+        style="margin-bottom: 1rem; font-weight: 600;"
+      >
+        {isBn
+          ? `মোট ${sortedNotices.length}টি নোটিশ প্রদর্শিত হচ্ছে`
+          : `${sortedNotices.length} notice(s) shown`}
+      </p>
+
+      <div id="notice-list" class="notice-rows">
+        {sortedNotices.map((item) => {
+          const searchBlob = `${t(item.title, lang)} ${t(item.summary, lang)} ${item.category} ${item.term}`.toLowerCase();
+          return (
+            <article
+              class="notice-row"
+              data-notice-card
+              data-term={item.term}
+              data-category={item.category}
+              data-search={searchBlob}
+            >
+              <div class="notice-date-col">
+                <span class="badge">{item.category}</span>
+                <time class="muted" datetime={item.date} style="font-size: 0.85rem; font-weight: 600;">
+                  {formatDateDhaka(item.date, lang)}
+                </time>
+                <span class="muted" style="font-size: 0.78rem;">{item.term}</span>
+              </div>
+
+              <div>
+                <h2 style="font-size: 1.15rem; margin-bottom: 0.3rem;">{t(item.title, lang)}</h2>
+                <p class="muted" style="margin-bottom: 0; font-size: 0.94rem;">{t(item.summary, lang)}</p>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start;">
+                <a class="link-arrow link-arrow-compact" href={item.sourceUrl} target="_blank" rel="noopener noreferrer" style="font-size: 0.875rem; white-space: nowrap;">
+                  <span>{t(item.sourceLabel, lang)}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                {item.secondaryUrl && item.secondaryLabel && (
+                  <a class="link-arrow link-arrow-compact" href={item.secondaryUrl} target="_blank" rel="noopener noreferrer" style="font-size: 0.875rem; white-space: nowrap;">
+                    <span>{t(item.secondaryLabel, lang)}</span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div id="notice-empty" class="callout" hidden style="margin-top: 1rem;">
+        <p style="margin-bottom: 0.75rem;">
+          {isBn
+            ? 'আপনার অনুসন্ধান বা ফিল্টারের সাথে মিলে এমন কোনো নোটিশ পাওয়া যায়নি।'
+            : 'No notices match your current search or filter selection.'}
+        </p>
+        <button type="button" id="notice-empty-reset" class="btn btn-secondary btn-sm">
+          {isBn ? 'সব নোটিশ দেখান' : 'Show all notices'}
+        </button>
+      </div>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <p style="margin-bottom: 0;">
+          {isBn
+            ? 'সকল নোটিশের মূল ও সাম্প্রতিক সংযুক্তির জন্য অফিসিয়াল '
+            : 'For full official attachments and historical archives, visit the '}
+          <a href={site.officialLinks.noticeBoard} target="_blank" rel="noopener noreferrer">
+            {isBn ? 'ডিআইইউ এমসিটি নোটিশ বোর্ড (EN) ↗' : 'DIU MCT Official Notice Board ↗'}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var searchInput = document.getElementById('notice-search');
+      var termSelect = document.getElementById('notice-term');
+      var catSelect = document.getElementById('notice-category');
+      var resetBtn = document.getElementById('notice-reset');
+      var emptyResetBtn = document.getElementById('notice-empty-reset');
+      var countEl = document.getElementById('notice-count');
+      var listEl = document.getElementById('notice-list');
+      var emptyEl = document.getElementById('notice-empty');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-notice-card]'));
+
+      function filterNotices() {
+        var q = (searchInput && searchInput.value ? searchInput.value : '').trim().toLowerCase();
+        var term = termSelect ? termSelect.value : 'all';
+        var cat = catSelect ? catSelect.value : 'all';
+        var visible = 0;
+
+        cards.forEach(function (card) {
+          var matchText = !q || (card.getAttribute('data-search') || '').indexOf(q) !== -1;
+          var matchTerm = term === 'all' || card.getAttribute('data-term') === term;
+          var matchCat = cat === 'all' || card.getAttribute('data-category') === cat;
+          var show = matchText && matchTerm && matchCat;
+          card.hidden = !show;
+          if (show) visible += 1;
+        });
+
+        if (listEl) listEl.hidden = visible === 0;
+
+        if (countEl) {
+          var lang = countEl.getAttribute('data-lang') || 'en';
+          var tpl =
+            lang === 'bn'
+              ? countEl.getAttribute('data-template-bn')
+              : countEl.getAttribute('data-template-en');
+          countEl.textContent = (tpl || '{n}').replace('{n}', String(visible));
+        }
+
+        if (emptyEl) {
+          emptyEl.hidden = visible > 0;
+        }
+      }
+
+      function resetFilters() {
+        if (searchInput) searchInput.value = '';
+        if (termSelect) termSelect.value = 'all';
+        if (catSelect) catSelect.value = 'all';
+        filterNotices();
+        if (searchInput) searchInput.focus();
+      }
+
+      searchInput && searchInput.addEventListener('input', filterNotices);
+      termSelect && termSelect.addEventListener('change', filterNotices);
+      catSelect && catSelect.addEventListener('change', filterNotices);
+      resetBtn && resetBtn.addEventListener('click', resetFilters);
+      emptyResetBtn && emptyResetBtn.addEventListener('click', resetFilters);
+    })();
+  </script>
+</BaseLayout>

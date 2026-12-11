@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import { localePath, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+
+const studyAreas = [
+  {
+    title: isBn ? 'থ্রিডি অ্যানিমেশন ও ভিএফএক্স' : '3D Animation & VFX',
+    desc: isBn
+      ? 'মডেলিং, রিগিং, টেক্সচারিং, ক্যারেক্টার অ্যানিমেশন, কম্পোজিটিং ও ভিজ্যুয়াল ইফেক্টস।'
+      : '3D modeling, character rigging, keyframe animation, lighting, rendering, and visual effects pipelines.'
+  },
+  {
+    title: isBn ? 'ভিজ্যুয়াল আর্টস ও কমিউনিকেশন' : 'Visual Arts & Communication',
+    desc: isBn
+      ? 'গ্রাফিক ডিজাইন, টাইপোগ্রাফি, ইলাস্ট্রেশন, ব্র্যান্ডিং ও ভিজ্যুয়াল স্টোরিটেলিং।'
+      : 'Graphic design, visual storytelling, illustration, typography, and digital communication design.'
+  },
+  {
+    title: isBn ? 'গেম ডিজাইন ও ডেভেলপমেন্ট' : 'Game Design & Development',
+    desc: isBn
+      ? 'গেম মেকানিক্স, ইন্টারঅ্যাক্টিভ এনভায়রনমেন্ট, রিয়েল-টাইম ইঞ্জিন এবং এআর/ভিআর অভিজ্ঞতা।'
+      : 'Interactive gameplay systems, real-time 3D engines, level design, and AR/VR prototyping.'
+  },
+  {
+    title: isBn ? 'ফিল্ম ও মিডিয়া' : 'Film & Media',
+    desc: isBn
+      ? 'সিনেমাটোগ্রাফি, স্টুডিও প্রোডাকশন, অডিও-ভিজ্যুয়াল এডিটিং এবং ডিজিটাল মিডিয়া প্রযোজনা।'
+      : 'Cinematography, studio production workflows, editing, sound integration, and narrative media.'
+  }
+];
+
+const careerPaths = isBn
+  ? [
+      'থ্রিডি অ্যানিমেটর ও ভিএফএক্স আর্টিস্ট',
+      'গেম ডিজাইনার ও ইন্টারঅ্যাক্টিভ ডেভেলপার',
+      'ইউআই/ইউএক্স (UI/UX) এবং প্রোডাক্ট ডিজাইনার',
+      'এআর/ভিআর (AR/VR) ও রিয়েল-টাইম মিডিয়া স্পেশালিস্ট',
+      'মোশন গ্রাফিক্স ও ভিজ্যুয়াল কমিউনিকেশন ডিজাইনার',
+      'ফিল্ম এডিটর ও ডিজিটাল মিডিয়া প্রডিউসার'
+    ]
+  : [
+      '3D Animator & VFX Artist',
+      'Game Designer & Real-Time Developer',
+      'UI/UX & Interactive Product Designer',
+      'AR/VR & Immersive Media Specialist',
+      'Motion Graphics & Visual Designer',
+      'Video Editor & Digital Media Producer'
+    ];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'একাডেমিক প্রোগ্রাম · ডিআইইউ এমসিটি' : 'Academics · DIU MCT'}
+  description={isBn
+    ? 'বি.এসসি. ইন মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি: ৪ বছর, ১৪৭ ক্রেডিট, প্রধান অধ্যয়নের ক্ষেত্র, ইউআই/ইউএক্স, এআর/ভিআর এবং ক্যারিয়ার।'
+    : 'B.Sc. in Multimedia & Creative Technology overview: 4 years, 147 credits, four creative study areas, UI/UX and AR/VR skills, and career paths.'}
+  routeSuffix="/academics/"
+  activeNav="academics"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'একাডেমিক প্রোগ্রাম' : 'Academics'}
+    lead={isBn
+      ? 'বি.এসসি. ইন মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি (B.Sc. in MCT) — সৃজনশীল নকশা ও কারিগরি প্রয়োগের সমন্বিত স্নাতক ডিগ্রি।'
+      : 'B.Sc. in Multimedia & Creative Technology — an undergraduate degree combining studio creativity with interactive computing.'}
+    crumbs={[{ label: copy.nav.academics }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="facts-grid" style="margin-bottom: 1.5rem;">
+        <div class="fact-box">
+          <div class="fact-value">{isBn ? '৪ বছর' : '4 Years'}</div>
+          <div class="fact-label">{isBn ? 'বিভাগীয় হোমপেজ অনুযায়ী মেয়াদ' : 'Duration (department homepage)'}</div>
+        </div>
+        <div class="fact-box">
+          <div class="fact-value">{isBn ? '১৪৭ ক্রেডিট' : '147 Credits'}</div>
+          <div class="fact-label">{isBn ? 'প্রোগ্রাম পেজ অনুযায়ী মোট ক্রেডিট' : 'Total credits (program page)'}</div>
+        </div>
+        <div class="fact-box">
+          <div class="fact-value">{isBn ? '১২ সেমিস্টার*' : '12 Semesters*'}</div>
+          <div class="fact-label">{isBn ? 'উৎস-তারিখভিত্তিক তথ্য*' : 'Source-dated reference*'}</div>
+        </div>
+        <div class="fact-box">
+          <div class="fact-value">{isBn ? '৭,৪৪,১৫০ টাকা*' : 'BDT 744,150*'}</div>
+          <div class="fact-label">{isBn ? 'প্রকাশিত মোট ফি রেফারেন্স*' : 'Published total fee reference*'}</div>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-bottom: 2.5rem;">
+        <p style="margin-bottom: 0.5rem;">
+          {isBn
+            ? '* নোট: সেমিস্টার সংখ্যা, টিউশন ফি ও মেজর সংক্রান্ত বর্তমান ইনটেকের তথ্য পরিবর্তিত হতে পারে। সাম্প্রতিকতম তথ্য ও কোর্স গ্রিডের জন্য সরাসরি অফিসিয়াল ডিআইইউ প্রোগ্রাম পেজ দেখুন।'
+            : '* Source-dated reference: Semester structure, current intake fees, and cohort-specific course grids are maintained by DIU. Always confirm current intake terms on the official program page.'}
+        </p>
+        <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+          <a href={site.officialLinks.bscProgram} target="_blank" rel="noopener noreferrer">
+            {isBn ? 'অফিসিয়াল বি.এসসি. প্রোগ্রাম পেজ (EN) ↗' : 'Official B.Sc. Program Page ↗'}
+          </a>
+          <a href={site.officialLinks.guidebook} target="_blank" rel="noopener noreferrer">
+            {isBn ? 'বিভাগীয় গাইডবুক পিডিএফ (EN) ↗' : 'Department Guidebook PDF ↗'}
+          </a>
+        </div>
+      </div>
+
+      <div class="section-header" data-reveal="left" style="--stagger-index: 0;">
+        <div>
+          <span class="eyebrow">{isBn ? 'অধ্যয়নের ক্ষেত্র' : 'Creative Study Areas'}</span>
+          <h2>{isBn ? 'চারটি মূল অধ্যয়ন ক্ষেত্র ও সংশ্লিষ্ট দক্ষতা' : 'Four Core Study Areas'}</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom: 2.5rem;">
+        {studyAreas.map((area, idx) => (
+          <a
+            class="academic-card"
+            href={site.officialLinks.bscProgram}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-reveal="up"
+            style={`--stagger-index: ${idx};`}
+          >
+            <div class="academic-card-body">
+              <h3>{area.title}</h3>
+              <p class="muted" style="margin-bottom: 0;">{area.desc}</p>
+            </div>
+            <div class="academic-card-footer">
+              <span class="academic-card-pill">{isBn ? 'অফিসিয়াল প্রোগ্রাম (EN)' : 'Official Program'}</span>
+              <span class="academic-card-arrow" aria-hidden="true">↗</span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="grid grid-2">
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'আধুনিক দক্ষতা' : 'Emerging Skills'}</span>
+          <h3>{isBn ? 'ইউআই/ইউএক্স (UI/UX) ও এআর/ভিআর (AR/VR)' : 'UI/UX Design & AR/VR Prototyping'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'প্রোগ্রাম পেজ ও ল্যাব সুবিধার আওতায় ইউজার ইন্টারফেস/ইউজার এক্সপেরিয়েন্স ডিজাইন এবং অগমেন্টেড ও ভার্চুয়াল রিয়েলিটি ভিত্তিক প্রজেক্টে কাজ করার সুযোগ রয়েছে।'
+              : 'Supported by the published program scope and dedicated lab facilities, students gain practical exposure to UI/UX design as well as AR/VR interactive experiences.'}
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'কর্মক্ষেত্র' : 'Career Directions'}</span>
+          <h3>{isBn ? 'সম্ভাব্য ক্যারিয়ার পথ' : 'Graduate Career Pathways'}</h3>
+          <ul style="margin: 0; padding-left: 1.2rem; display: grid; gap: 0.35rem;">
+            {careerPaths.map((c) => (
+              <li>{c}</li>
+            ))}
+          </ul>
+          <div class="card-actions">
+            <a class="btn btn-primary btn-sm" href={localePath(lang, '/admissions/')}>
+              {isBn ? 'ভর্তির যোগ্যতা দেখুন' : 'View Admissions Pathways'}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

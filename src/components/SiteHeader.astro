@@ -1,0 +1,247 @@
+---
+import site from '../data/site.json';
+import BrandMark from './BrandMark.astro';
+import { localePath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  routeSuffix: string;
+  activeNav: string;
+}
+
+const { lang, routeSuffix, activeNav } = Astro.props;
+const copy = site[lang];
+const altLang: Lang = lang === 'en' ? 'bn' : 'en';
+const altHref = localePath(altLang, routeSuffix);
+const isUpdatesActive = ['notices', 'news', 'events'].includes(activeNav);
+---
+
+<header class="site-header">
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <div class="utility-links">
+        <a
+          href={localePath(lang, '/admissions/')}
+          aria-current={activeNav === 'admissions' ? 'page' : undefined}
+        >
+          {copy.nav.admissions}
+        </a>
+        <a
+          href={localePath(lang, '/contact/')}
+          aria-current={activeNav === 'contact' ? 'page' : undefined}
+        >
+          {copy.nav.contact}
+        </a>
+      </div>
+
+      <div class="utility-controls">
+        <div class="theme-group" role="group" aria-label={copy.theme.label}>
+          <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">
+            {copy.theme.light}
+          </button>
+          <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">
+            {copy.theme.dark}
+          </button>
+          <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">
+            {copy.theme.system}
+          </button>
+        </div>
+
+        <a class="lang-switch" href={altHref} hreflang={altLang} lang={altLang}>
+          {copy.switchLangLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container nav-bar">
+    <BrandMark lang={lang} compact={true} eager={true} />
+
+    <nav class="desktop-nav" aria-label={lang === 'bn' ? 'প্রধান নেভিগেশন' : 'Primary navigation'}>
+      <a
+        class="nav-link"
+        href={localePath(lang, '/')}
+        aria-current={activeNav === 'home' ? 'page' : undefined}
+      >
+        {copy.nav.home}
+      </a>
+      <a
+        class="nav-link"
+        href={localePath(lang, '/about/')}
+        aria-current={activeNav === 'about' ? 'page' : undefined}
+      >
+        {copy.nav.about}
+      </a>
+      <a
+        class="nav-link"
+        href={localePath(lang, '/academics/')}
+        aria-current={activeNav === 'academics' ? 'page' : undefined}
+      >
+        {copy.nav.academics}
+      </a>
+      <a
+        class="nav-link"
+        href={localePath(lang, '/faculty/')}
+        aria-current={activeNav === 'faculty' ? 'page' : undefined}
+      >
+        {copy.nav.faculty}
+      </a>
+      <a
+        class="nav-link"
+        href={localePath(lang, '/labs/')}
+        aria-current={activeNav === 'labs' ? 'page' : undefined}
+      >
+        {copy.nav.labs}
+      </a>
+
+      <div class="nav-dropdown" data-dropdown>
+        <button
+          type="button"
+          class="nav-link"
+          aria-expanded="false"
+          aria-controls="updates-submenu"
+          aria-current={isUpdatesActive ? 'true' : undefined}
+          data-dropdown-toggle
+        >
+          {copy.nav.updates}
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div id="updates-submenu" class="nav-dropdown-menu" data-dropdown-menu>
+          <a
+            href={localePath(lang, '/notices/')}
+            aria-current={activeNav === 'notices' ? 'page' : undefined}
+          >
+            {copy.nav.notices}
+          </a>
+          <a
+            href={localePath(lang, '/news/')}
+            aria-current={activeNav === 'news' ? 'page' : undefined}
+          >
+            {copy.nav.news}
+          </a>
+          <a
+            href={localePath(lang, '/events/')}
+            aria-current={activeNav === 'events' ? 'page' : undefined}
+          >
+            {copy.nav.events}
+          </a>
+        </div>
+      </div>
+
+      <a
+        class="nav-link"
+        href={localePath(lang, '/resources/')}
+        aria-current={activeNav === 'resources' ? 'page' : undefined}
+      >
+        {copy.nav.resources}
+      </a>
+    </nav>
+
+    <a
+      class="btn btn-primary btn-sm nav-cta-desktop"
+      href={site.officialLinks.admissionPortal}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>{copy.applyNow}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+
+    <button
+      type="button"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      aria-label={copy.menu.open}
+      data-open-label={copy.menu.open}
+      data-close-label={copy.menu.close}
+      data-menu-toggle
+    >
+      <span aria-hidden="true">☰</span>
+      <span>{lang === 'bn' ? 'মেনু' : 'Menu'}</span>
+    </button>
+  </div>
+
+  <div id="mobile-nav-drawer" class="mobile-drawer" hidden data-mobile-drawer>
+    <div style="margin-bottom: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);">
+      <BrandMark lang={lang} compact={true} />
+    </div>
+    <nav aria-label={lang === 'bn' ? 'মোবাইল নেভিগেশন' : 'Mobile navigation'}>
+      <ul class="mobile-nav-list">
+        <li>
+          <a href={localePath(lang, '/')} aria-current={activeNav === 'home' ? 'page' : undefined}>
+            {copy.nav.home}
+          </a>
+        </li>
+        <li>
+          <a href={localePath(lang, '/about/')} aria-current={activeNav === 'about' ? 'page' : undefined}>
+            {copy.nav.about}
+          </a>
+        </li>
+        <li>
+          <a href={localePath(lang, '/academics/')} aria-current={activeNav === 'academics' ? 'page' : undefined}>
+            {copy.nav.academics}
+          </a>
+        </li>
+        <li>
+          <a href={localePath(lang, '/faculty/')} aria-current={activeNav === 'faculty' ? 'page' : undefined}>
+            {copy.nav.faculty}
+          </a>
+        </li>
+        <li>
+          <a href={localePath(lang, '/labs/')} aria-current={activeNav === 'labs' ? 'page' : undefined}>
+            {copy.nav.labs}
+          </a>
+        </li>
+        <li>
+          <div class="mobile-sub">
+            <ul class="mobile-nav-list">
+              <li>
+                <a href={localePath(lang, '/notices/')} aria-current={activeNav === 'notices' ? 'page' : undefined}>
+                  {copy.nav.notices}
+                </a>
+              </li>
+              <li>
+                <a href={localePath(lang, '/news/')} aria-current={activeNav === 'news' ? 'page' : undefined}>
+                  {copy.nav.news}
+                </a>
+              </li>
+              <li>
+                <a href={localePath(lang, '/events/')} aria-current={activeNav === 'events' ? 'page' : undefined}>
+                  {copy.nav.events}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <a href={localePath(lang, '/resources/')} aria-current={activeNav === 'resources' ? 'page' : undefined}>
+            {copy.nav.resources}
+          </a>
+        </li>
+        <li>
+          <a href={localePath(lang, '/admissions/')} aria-current={activeNav === 'admissions' ? 'page' : undefined}>
+            {copy.nav.admissions}
+          </a>
+        </li>
+        <li>
+          <a href={localePath(lang, '/contact/')} aria-current={activeNav === 'contact' ? 'page' : undefined}>
+            {copy.nav.contact}
+          </a>
+        </li>
+        <li style="margin-top: 0.5rem;">
+          <a
+            class="btn btn-primary"
+            style="width: 100%; justify-content: center; color: var(--accent-fg);"
+            href={site.officialLinks.admissionPortal}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{copy.applyNow}</span>
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>

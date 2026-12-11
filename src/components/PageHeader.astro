@@ -1,0 +1,38 @@
+---
+import site from '../data/site.json';
+import { localePath, type Lang } from '../lib/i18n';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  lang: Lang;
+  title: string;
+  lead: string;
+  crumbs: Crumb[];
+}
+
+const { lang, title, lead, crumbs } = Astro.props;
+const copy = site[lang];
+---
+
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label={lang === 'bn' ? 'ব্রেডক্রাম্ব' : 'Breadcrumb'}>
+      <ol>
+        <li>
+          <a href={localePath(lang, '/')}>{copy.nav.home}</a>
+        </li>
+        {crumbs.map((c) => (
+          <li>
+            {c.href ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <h1>{title}</h1>
+    <p class="muted" style="max-width: 68ch; margin-bottom: 0; font-size: 1.05rem;">{lead}</p>
+  </div>
+</section>

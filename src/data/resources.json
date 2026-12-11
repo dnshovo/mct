@@ -1,0 +1,226 @@
+[
+  {
+    "id": "student-portal",
+    "category": "student",
+    "langBadge": "EN",
+    "title": {
+      "en": "Student Portal",
+      "bn": "স্টুডেন্ট পোর্টাল"
+    },
+    "summary": {
+      "en": "Official DIU portal for registration, results, billing, and academic records.",
+      "bn": "কোর্স নিবন্ধন, ফলাফল, ফি এবং একাডেমিক রেকর্ডের জন্য অফিসিয়াল ডিআইইউ পোর্টাল।"
+    },
+    "url": "https://studentportal.diu.edu.bd/"
+  },
+  {
+    "id": "elearn",
+    "category": "student",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU e-Learn (BLC)",
+      "bn": "ডিআইইউ ই-লার্ন (BLC)"
+    },
+    "summary": {
+      "en": "Blended Learning Center for course materials, assignments, and lecture slides.",
+      "bn": "কোর্স উপকরণ, অ্যাসাইনমেন্ট এবং লেকচার স্লাইডের জন্য ব্লেন্ডেড লার্নিং সেন্টার।"
+    },
+    "url": "https://elearn.daffodilvarsity.edu.bd/"
+  },
+  {
+    "id": "fall-2026-routine",
+    "category": "schedule",
+    "langBadge": "EN",
+    "title": {
+      "en": "Fall 2026 Class Routine",
+      "bn": "ফল ২০২৬ ক্লাস রুটিন"
+    },
+    "summary": {
+      "en": "Published Fall 2026 class schedule spreadsheet maintained by the department.",
+      "bn": "বিভাগ কর্তৃক পরিচালিত ফল ২০২৬ সেমিস্টারের ক্লাস রুটিন স্প্রেডশিট।"
+    },
+    "url": "https://docs.google.com/spreadsheets/d/1MYv003xU6I_EihPJUlCSYqys2jvvBZHck2TZeaGgeaQ/edit?gid=1020441280#gid=1020441280"
+  },
+  {
+    "id": "fall-2026-course-offer",
+    "category": "schedule",
+    "langBadge": "EN",
+    "title": {
+      "en": "Fall 2026 Course Offer",
+      "bn": "ফল ২০২৬ কোর্স অফার"
+    },
+    "summary": {
+      "en": "Published Fall 2026 course offering spreadsheet for MCT students.",
+      "bn": "এমসিটি শিক্ষার্থীদের জন্য প্রকাশিত ফল ২০২৬ কোর্স অফার তালিকা।"
+    },
+    "url": "https://docs.google.com/spreadsheets/d/1PsvkiJkaOHKht5skPEx9XzeASU47TXPfHjkC3aAK0JE/edit?gid=1315689842#gid=1315689842"
+  },
+  {
+    "id": "library",
+    "category": "student",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU Library",
+      "bn": "ডিআইইউ লাইব্রেরি"
+    },
+    "summary": {
+      "en": "Central library catalog, digital repositories, journals, and research databases.",
+      "bn": "কেন্দ্রীয় লাইব্রেরি ক্যাটালগ, ডিজিটাল আর্কাইভ, জার্নাল এবং গবেষণা ডেটাবেস।"
+    },
+    "url": "https://library.daffodilvarsity.edu.bd/"
+  },
+  {
+    "id": "guidebook",
+    "category": "documents",
+    "langBadge": "EN · PDF",
+    "title": {
+      "en": "Department Guidebook (Reference PDF)",
+      "bn": "বিভাগীয় গাইডবুক (রেফারেন্স পিডিএফ)"
+    },
+    "summary": {
+      "en": "Published MCT department guidebook PDF; check official program page for current curriculum updates.",
+      "bn": "প্রকাশিত এমসিটি বিভাগীয় গাইডবুক পিডিএফ; সাম্প্রতিক কারিকুলামের জন্য অফিসিয়াল প্রোগ্রাম পেজ দেখুন।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/public/charter-guidebook/Department%20guide%20book-mct.pdf"
+  },
+  {
+    "id": "service-charter",
+    "category": "documents",
+    "langBadge": "EN",
+    "title": {
+      "en": "Department Service Charter",
+      "bn": "বিভাগীয় সার্ভিস চার্টার"
+    },
+    "summary": {
+      "en": "Official citizen and student service commitments for the MCT department office.",
+      "bn": "এমসিটি বিভাগীয় অফিসের সেবা প্রদানের আনুষ্ঠানিক সনদ ও সময়সীমা।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/department/mct/service-charter"
+  },
+  {
+    "id": "layout-plan",
+    "category": "documents",
+    "langBadge": "EN",
+    "title": {
+      "en": "Department Layout Plan",
+      "bn": "বিভাগীয় লেআউট প্ল্যান"
+    },
+    "summary": {
+      "en": "Official floor and facility layout plan published on the DIU MCT site.",
+      "bn": "ডিআইইউ এমসিটি সাইটে প্রকাশিত অফিসিয়াল ফ্লোর ও ল্যাব লেআউট পরিকল্পনা।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/department/mct/layout-plan"
+  },
+  {
+    "id": "internship-portal",
+    "category": "career",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU Internship Portal",
+      "bn": "ডিআইইউ ইন্টার্নশিপ পোর্টাল"
+    },
+    "summary": {
+      "en": "University portal for internship placements, industry listings, and student tracking.",
+      "bn": "ইন্টার্নশিপ প্লেসমেন্ট ও ইন্ডাস্ট্রি সংযোগের জন্য বিশ্ববিদ্যালয়ের অফিসিয়াল পোর্টাল।"
+    },
+    "url": "https://internship.daffodilvarsity.edu.bd/"
+  },
+  {
+    "id": "research-portal",
+    "category": "career",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU Research Portal",
+      "bn": "ডিআইইউ রিসার্চ পোর্টাল"
+    },
+    "summary": {
+      "en": "University research publications, funded projects, and faculty research profiles.",
+      "bn": "বিশ্ববিদ্যালয়ের গবেষণাপত্র, প্রকল্প এবং অনুষদ সদস্যদের গবেষণা তথ্য।"
+    },
+    "url": "https://research.daffodilvarsity.edu.bd/"
+  },
+  {
+    "id": "project-research-mct",
+    "category": "career",
+    "langBadge": "EN",
+    "title": {
+      "en": "MCT Projects & Research Page",
+      "bn": "এমসিটি প্রজেক্ট ও রিসার্চ পেজ"
+    },
+    "summary": {
+      "en": "Official department overview of student project and research initiatives.",
+      "bn": "শিক্ষার্থীদের প্রকল্প ও গবেষণা কার্যক্রমের অফিসিয়াল বিভাগীয় পেজ।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/department/mct/article-detail/project-%26-research-mct"
+  },
+  {
+    "id": "creative-park",
+    "category": "career",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU Creative Park",
+      "bn": "ডিআইইউ ক্রিয়েটিভ পার্ক"
+    },
+    "summary": {
+      "en": "Departmental creative initiative and showcase space at Daffodil International University.",
+      "bn": "ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির সৃজনশীল উদ্যোগ ও প্রদর্শনী কার্যক্রম।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/department/mct/article-detail/diu-creative-park-mct"
+  },
+  {
+    "id": "alumni",
+    "category": "career",
+    "langBadge": "EN",
+    "title": {
+      "en": "MCT Alumni Directory",
+      "bn": "এমসিটি অ্যালামনাই"
+    },
+    "summary": {
+      "en": "Official alumni network page for graduates of Multimedia & Creative Technology.",
+      "bn": "মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগের প্রাক্তন শিক্ষার্থীদের অফিসিয়াল পাতা।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/department/mct/alumni"
+  },
+  {
+    "id": "campus-gallery",
+    "category": "campus",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU Campus Life Gallery",
+      "bn": "ডিআইইউ ক্যাম্পাস লাইফ গ্যালারি"
+    },
+    "summary": {
+      "en": "Photos and stories from student life at Daffodil Smart City.",
+      "bn": "ড্যাফোডিল স্মার্ট সিটিতে শিক্ষার্থীদের ক্যাম্পাস জীবনের ছবি ও গল্প।"
+    },
+    "url": "https://campuslife.daffodil.university/"
+  },
+  {
+    "id": "brand-downloads",
+    "category": "documents",
+    "langBadge": "EN",
+    "title": {
+      "en": "DIU Brand & Prospectus Downloads",
+      "bn": "ডিআইইউ ব্র্যান্ড ও প্রসপেক্টাস ডাউনলোড"
+    },
+    "summary": {
+      "en": "Official DIU brand assets, logos, and university prospectus documents.",
+      "bn": "অফিসিয়াল ডিআইইউ ব্র্যান্ড লোগো ও বিশ্ববিদ্যালয়ের প্রসপেক্টাস।"
+    },
+    "url": "https://daffodilvarsity.edu.bd/article/downloads"
+  },
+  {
+    "id": "mct-facebook",
+    "category": "campus",
+    "langBadge": "EN & BN",
+    "title": {
+      "en": "MCT Official Facebook Page",
+      "bn": "এমসিটি অফিসিয়াল ফেসবুক পেজ"
+    },
+    "summary": {
+      "en": "Departmental announcements, student highlights, and community updates on Facebook.",
+      "bn": "বিভাগীয় ঘোষণা ও শিক্ষার্থীদের কার্যক্রমের অফিসিয়াল ফেসবুক পেজ।"
+    },
+    "url": "https://www.facebook.com/mct.daffodilvarsity.edu.bd/"
+  }
+]

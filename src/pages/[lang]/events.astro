@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import events from '../../data/events.json';
+import { formatDateDhaka, isUpcomingEvent, t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+
+const upcoming = events
+  .filter((e) => isUpcomingEvent(e.date))
+  .sort((a, b) => a.date.localeCompare(b.date));
+const past = events
+  .filter((e) => !isUpcomingEvent(e.date))
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'ইভেন্ট · ডিআইইউ এমসিটি' : 'Events · DIU MCT'}
+  description={isBn
+    ? 'এমসিটি বিভাগের আসন্ন ও পূর্ববর্তী যাচাইকৃত ইভেন্টের তালিকা।'
+    : 'Verified upcoming and past events for the DIU Department of Multimedia & Creative Technology.'}
+  routeSuffix="/events/"
+  activeNav="events"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'ইভেন্ট ও কার্যক্রম' : 'Events'}
+    lead={isBn
+      ? 'বাংলাদেশ সময় (Asia/Dhaka) অনুযায়ী শ্রেণিবদ্ধ যাচাইকৃত বিভাগীয় ইভেন্ট।'
+      : 'Verified departmental events classified by Asia/Dhaka date. Unverified third-party listings are omitted.'}
+    crumbs={[
+      { label: copy.nav.updates },
+      { label: copy.nav.events }
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div style="margin-bottom: 2.5rem;">
+        <span class="eyebrow">{isBn ? 'আসন্ন' : 'Upcoming'}</span>
+        <h2>{isBn ? 'আসন্ন ইভেন্ট' : 'Upcoming Events'}</h2>
+
+        {upcoming.length > 0 ? (
+          <div class="grid grid-2" style="margin-top: 1rem;">
+            {upcoming.map((ev) => (
+              <article class="card">
+                <div class="card-meta">
+                  <span class="badge">{isBn ? 'আসন্ন' : 'Upcoming'}</span>
+                  <time datetime={ev.date}>{formatDateDhaka(ev.date, lang)}</time>
+                </div>
+                <h3>{t(ev.title, lang)}</h3>
+                <p class="muted">{t(ev.summary, lang)}</p>
+                <p style="font-size: 0.875rem; margin-bottom: 0;">
+                  <strong>{isBn ? 'স্থান:' : 'Venue:'}</strong> {t(ev.venue, lang)}
+                </p>
+                <p style="font-size: 0.875rem; margin-bottom: 0;">
+                  <strong>{isBn ? 'আয়োজক:' : 'Organizer:'}</strong> {t(ev.organizer, lang)}
+                </p>
+                <div class="card-actions">
+                  <a href={ev.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {t(ev.sourceLabel, lang)} ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div class="callout" style="margin-top: 1rem;">
+            <p style="margin-bottom: 0.75rem;">
+              {isBn
+                ? 'এই মুহূর্তে কোনো যাচাইকৃত আসন্ন বিভাগীয় ইভেন্ট তালিকাভুক্ত নেই। নতুন ইভেন্টের জন্য অফিসিয়াল ডিআইইউ ইভেন্ট পেজ দেখুন।'
+                : 'There are currently no verified upcoming department events scheduled. Check the official DIU events pages for new announcements.'}
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+              <a href={site.officialLinks.mctEvents} target="_blank" rel="noopener noreferrer">
+                {isBn ? 'এমসিটি ইভেন্ট পেজ (EN) ↗' : 'Official MCT Events ↗'}
+              </a>
+              <a href={site.officialLinks.diuEvents} target="_blank" rel="noopener noreferrer">
+                {isBn ? 'ডিআইইউ ইভেন্টস (EN) ↗' : 'DIU Events Portal ↗'}
+              </a>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div>
+        <span class="eyebrow">{isBn ? 'আর্কাইভ' : 'Archive'}</span>
+        <h2>{isBn ? 'পূর্ববর্তী ইভেন্ট' : 'Past Events'}</h2>
+
+        <div class="grid grid-2" style="margin-top: 1rem;">
+          {past.map((ev, idx) => (
+            <article class="card" data-reveal="up" style={`--stagger-index: ${idx};`}>
+              <div class="card-meta">
+                <span class="badge">{isBn ? 'সম্পন্ন' : 'Past'}</span>
+                <time datetime={ev.date}>{formatDateDhaka(ev.date, lang)}</time>
+              </div>
+              <h3>{t(ev.title, lang)}</h3>
+              <p class="muted">{t(ev.summary, lang)}</p>
+              <p style="font-size: 0.875rem; margin-bottom: 0;">
+                <strong>{isBn ? 'স্থান:' : 'Venue:'}</strong> {t(ev.venue, lang)}
+              </p>
+              <p style="font-size: 0.875rem; margin-bottom: 0;">
+                <strong>{isBn ? 'আয়োজক:' : 'Organizer:'}</strong> {t(ev.organizer, lang)}
+              </p>
+              <div class="card-actions">
+                <a class="link-arrow link-arrow-compact" href={ev.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  <span>{t(ev.sourceLabel, lang)}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

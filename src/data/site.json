@@ -1,0 +1,113 @@
+{
+  "officialLinks": {
+    "mctHome": "https://daffodilvarsity.edu.bd/department/mct",
+    "bscProgram": "https://daffodilvarsity.edu.bd/department/mct/program/bsc-in-mct",
+    "missionVision": "https://daffodilvarsity.edu.bd/department/mct/article-detail/mission-%26-vision-mct",
+    "programGoals": "https://daffodilvarsity.edu.bd/department/mct/article-detail/program-goal-mct",
+    "facultyDirectory": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "labDirectory": "https://daffodilvarsity.edu.bd/lab-facilities/mct",
+    "noticeBoard": "https://www.daffodilvarsity.edu.bd/department/mct/notice",
+    "mctEvents": "https://daffodilvarsity.edu.bd/department/mct/events",
+    "diuEvents": "https://daffodilvarsity.edu.bd/events",
+    "diuNews": "https://news.daffodilvarsity.edu.bd/",
+    "admissionPortal": "https://admission.daffodilvarsity.edu.bd/",
+    "contactUs": "https://daffodilvarsity.edu.bd/department/mct/contact-us",
+    "layoutPlan": "https://daffodilvarsity.edu.bd/department/mct/layout-plan",
+    "guidebook": "https://daffodilvarsity.edu.bd/public/charter-guidebook/Department%20guide%20book-mct.pdf",
+    "studentPortal": "https://studentportal.diu.edu.bd/",
+    "elearn": "https://elearn.daffodilvarsity.edu.bd/",
+    "library": "https://library.daffodilvarsity.edu.bd/",
+    "routineSheet": "https://docs.google.com/spreadsheets/d/1MYv003xU6I_EihPJUlCSYqys2jvvBZHck2TZeaGgeaQ/edit?gid=1020441280#gid=1020441280",
+    "courseOfferSheet": "https://docs.google.com/spreadsheets/d/1PsvkiJkaOHKht5skPEx9XzeASU47TXPfHjkC3aAK0JE/edit?gid=1315689842#gid=1315689842"
+  },
+  "en": {
+    "langName": "English",
+    "switchLangLabel": "বাংলা",
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of Multimedia & Creative Technology",
+    "shortBrand": "DIU · MCT",
+    "tagline": "Create with technology.",
+    "skipToContent": "Skip to main content",
+    "applyNow": "Apply Now",
+    "nav": {
+      "home": "Home",
+      "about": "About",
+      "academics": "Academics",
+      "faculty": "Faculty",
+      "labs": "Labs & Studios",
+      "updates": "Updates",
+      "notices": "Notices",
+      "news": "News",
+      "events": "Events",
+      "resources": "Resources",
+      "admissions": "Admissions",
+      "contact": "Contact"
+    },
+    "theme": {
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "menu": {
+      "open": "Open navigation menu",
+      "close": "Close navigation menu"
+    },
+    "footer": {
+      "redesignNotice": "Student Redesign Project · Built for academic coursework using verified DIU MCT references.",
+      "officialSite": "Official DIU MCT Website",
+      "navigation": "Department",
+      "studentLinks": "Student Links",
+      "admissionsContact": "Admissions & Contact",
+      "campusAddress": "Daffodil Smart City, Birulia, Savar, Dhaka",
+      "admissionsEmail": "admission@daffodilvarsity.edu.bd",
+      "copyright": "Department of Multimedia & Creative Technology, Daffodil International University."
+    }
+  },
+  "bn": {
+    "langName": "বাংলা",
+    "switchLangLabel": "English",
+    "university": "ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি",
+    "faculty": "ফ্যাকাল্টি অব সায়েন্স অ্যান্ড ইনফরমেশন টেকনোলজি (FSIT)",
+    "department": "মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগ",
+    "shortBrand": "ডিআইইউ · এমসিটি",
+    "tagline": "প্রযুক্তির সঙ্গে গড়ে উঠুক সৃজনশীলতা।",
+    "skipToContent": "মূল বিষয়বস্তুতে যান",
+    "applyNow": "আবেদন করুন",
+    "nav": {
+      "home": "হোম",
+      "about": "পরিচিতি",
+      "academics": "একাডেমিক",
+      "faculty": "অনুষদ",
+      "labs": "ল্যাব ও স্টুডিও",
+      "updates": "আপডেট",
+      "notices": "নোটিশ",
+      "news": "সংবাদ",
+      "events": "ইভেন্ট",
+      "resources": "রিসোর্স",
+      "admissions": "ভর্তি",
+      "contact": "যোগাযোগ"
+    },
+    "theme": {
+      "label": "থিম",
+      "light": "লাইট",
+      "dark": "ডার্ক",
+      "system": "সিস্টেম"
+    },
+    "menu": {
+      "open": "নেভিগেশন মেনু খুলুন",
+      "close": "নেভিগেশন মেনু বন্ধ করুন"
+    },
+    "footer": {
+      "redesignNotice": "শিক্ষার্থী রিডিজাইন প্রকল্প · অফিসিয়াল ডিআইইউ এমসিটি তথ্যের ভিত্তিতে একাডেমিক কাজের জন্য নির্মিত।",
+      "officialSite": "অফিসিয়াল ডিআইইউ এমসিটি ওয়েবসাইট",
+      "navigation": "বিভাগ",
+      "studentLinks": "শিক্ষার্থী লিংক",
+      "admissionsContact": "ভর্তি ও যোগাযোগ",
+      "campusAddress": "ড্যাফোডিল স্মার্ট সিটি, বিরুলিয়া, সাভার, ঢাকা",
+      "admissionsEmail": "admission@daffodilvarsity.edu.bd",
+      "copyright": "মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগ, ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি।"
+    }
+  }
+}

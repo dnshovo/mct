@@ -1,0 +1,147 @@
+---
+import { sitePath } from '../../lib/i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import faculty from '../../data/faculty.json';
+import { localePath, t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+const head = faculty.find((f) => f.isHead) || faculty[0];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'বিভাগ পরিচিতি · ডিআইইউ এমসিটি' : 'About · DIU MCT'}
+  description={isBn
+    ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগের পরিচিতি, লক্ষ্য, উদ্দেশ্য ও বিভাগীয় প্রধান।'
+    : 'Overview, FSIT affiliation, mission, vision, program goals, and leadership of the DIU Department of Multimedia & Creative Technology.'}
+  routeSuffix="/about/"
+  activeNav="about"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'বিভাগ পরিচিতি' : 'About the Department'}
+    lead={isBn
+      ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির ফ্যাকাল্টি অব সায়েন্স অ্যান্ড ইনফরমেশন টেকনোলজির (FSIT) অধীনে সৃজনশীল প্রযুক্তি শিক্ষা।'
+      : 'Creative technology education under the Faculty of Science and Information Technology (FSIT) at Daffodil International University.'}
+    crumbs={[{ label: copy.nav.about }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <figure style="margin: 0 0 2rem;">
+        <div style="border-radius: var(--radius-lg); overflow: hidden; border: 1px solid var(--border); background: var(--surface-subtle);">
+          <img
+            src={sitePath('/images/campus-banner.jpg')}
+            width="2048"
+            height="618"
+            alt={isBn
+              ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি ক্যাম্পাসের দৃশ্য'
+              : 'Daffodil International University campus banner'}
+            loading="lazy"
+            decoding="async"
+            style="width: 100%; height: auto; max-height: 360px; object-fit: cover;"
+          />
+        </div>
+        <figcaption class="photo-credit">
+          {isBn ? 'ছবি: ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি' : 'Photo: Daffodil International University'}
+        </figcaption>
+      </figure>
+
+      <div class="grid grid-2" style="margin-bottom: 2rem;">
+        <div class="card">
+          <span class="eyebrow">{isBn ? 'প্রাতিষ্ঠানিক কাঠামো' : 'Academic Home'}</span>
+          <h2>{isBn ? 'বিভাগ ও অনুষদ' : 'Department & FSIT Affiliation'}</h2>
+          <p>
+            {isBn
+              ? 'মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি (MCT) বিভাগ ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির ফ্যাকাল্টি অব সায়েন্স অ্যান্ড ইনফরমেশন টেকনোলজির (FSIT) অন্তর্ভুক্ত। বিভাগটি ডিজিটাল মিডিয়া নকশা ও কারিগরি কম্পিউটিং দক্ষতার সমন্বয়ে শিক্ষার্থীদের প্রস্তুত করে।'
+              : 'The Department of Multimedia & Creative Technology (MCT) operates within the Faculty of Science and Information Technology (FSIT) at Daffodil International University. It bridges artistic media production with computing and interactive software workflows.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.mctHome} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'অফিসিয়াল এমসিটি হোমপেজ (EN) ↗' : 'Official MCT Homepage ↗'}
+            </a>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="eyebrow">{isBn ? 'বিভাগীয় নেতৃত্ব' : 'Department Leadership'}</span>
+          <h2>{isBn ? 'বিভাগীয় প্রধান' : 'Head of Department'}</h2>
+          <div class="faculty-card" style="padding: 0; border: 0; background: transparent;">
+            <div class="faculty-avatar">
+              <img
+                src={sitePath(head.image)}
+                width={head.width}
+                height={head.height}
+                alt={t(head.name, lang)}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <h3 style="margin-bottom: 0.2rem;">{t(head.name, lang)}</h3>
+              <p class="muted" style="margin-bottom: 0.5rem;">{t(head.role, lang)}</p>
+              <a href={site.officialLinks.facultyDirectory} target="_blank" rel="noopener noreferrer">
+                {isBn ? 'অফিসিয়াল প্রোফাইল ডিরেক্টরি (EN) ↗' : 'Official Faculty Directory ↗'}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'লক্ষ্য' : 'Mission'}</span>
+          <h3>{isBn ? 'দক্ষ সৃজনশীল প্রযুক্তিকর্মী তৈরি' : 'Practice-Led Creative Education'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'আধুনিক ল্যাব সুবিধা, প্রজেক্ট-ভিত্তিক শিক্ষা ও ইন্ডাস্ট্রি সংযোগের মাধ্যমে শিক্ষার্থীদের অ্যানিমেশন, গেম, গ্রাফিক্স ও ডিজিটাল মিডিয়ায় দক্ষ করে তোলা।'
+              : 'Prepare graduates for animation, interactive media, game development, and visual communication through studio practice, foundational computing, and industry engagement.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.missionVision} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'অফিসিয়াল মিশন ও ভিশন (EN) ↗' : 'Official Mission & Vision ↗'}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'ভিশন' : 'Vision'}</span>
+          <h3>{isBn ? 'প্রযুক্তি ও সৃজনশীলতার সমন্বয়' : 'Creative Technology Leadership'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'বাংলাদেশ ও আন্তর্জাতিক ডিজিটাল মিডিয়া শিল্পে উদ্ভাবন, গবেষণা ও নৈতিক পেশাদারিত্বের মাধ্যমে অবদান রাখা।'
+              : 'Cultivate creative technologists capable of contributing to Bangladesh’s growing digital media, software, and interactive entertainment industries.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.missionVision} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'অফিসিয়াল বিবরণ (EN) ↗' : 'Read Official Statement ↗'}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'প্রোগ্রাম লক্ষ্য' : 'Program Goals'}</span>
+          <h3>{isBn ? 'সমস্যা সমাধান ও প্রোডাকশন দক্ষতা' : 'Technical & Artistic Fluency'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'শিক্ষার্থীদের ভিজ্যুয়াল স্টোরিটেলিং, প্রোগ্রামিং, রিয়েল-টাইম রেন্ডারিং এবং দলগত প্রজেক্ট ব্যবস্থাপনায় সক্ষম করে তোলা।'
+              : 'Develop balanced competence across visual storytelling, real-time 3D/interactive tools, user-centered design, and collaborative studio production.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.programGoals} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'অফিসিয়াল প্রোগ্রাম লক্ষ্য (EN) ↗' : 'Official Program Goals ↗'}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

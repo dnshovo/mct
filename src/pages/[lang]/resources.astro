@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import resources from '../../data/resources.json';
+import { t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+
+const groups = [
+  {
+    key: 'student',
+    title: isBn ? 'শিক্ষার্থী পোর্টাল ও একাডেমিক সেবা' : 'Student Portals & Learning'
+  },
+  {
+    key: 'schedule',
+    title: isBn ? 'ক্লাস রুটিন ও কোর্স অফার' : 'Class Schedule & Course Offer'
+  },
+  {
+    key: 'documents',
+    title: isBn ? 'গাইডবুক, সার্ভিস চার্টার ও নথি' : 'Guidebooks, Charters & Documents'
+  },
+  {
+    key: 'career',
+    title: isBn ? 'ইন্টার্নশিপ, গবেষণা ও অ্যালামনাই' : 'Internships, Research & Alumni'
+  },
+  {
+    key: 'campus',
+    title: isBn ? 'ক্যাম্পাস জীবন ও কমিউনিটি' : 'Campus Life & Community'
+  }
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'শিক্ষার্থী রিসোর্স · ডিআইইউ এমসিটি' : 'Resources · DIU MCT'}
+  description={isBn
+    ? 'স্টুডেন্ট পোর্টাল, ই-লার্ন, লাইব্রেরি, ফল ২০২৬ ক্লাস রুটিন, কোর্স অফার, গাইডবুক, সার্ভিস চার্টার ও ইন্টার্নশিপ লিংক।'
+    : 'Official student portal, e-Learn, library, Fall 2026 class routine, course offer, guidebook, service charter, and internship links.'}
+  routeSuffix="/resources/"
+  activeNav="resources"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'শিক্ষার্থী রিসোর্স' : 'Student Resources'}
+    lead={isBn
+      ? 'দৈনন্দিন একাডেমিক কার্যক্রম, রুটিন, গাইডবুক এবং বিশ্ববিদ্যালয় পোর্টালের যাচাইকৃত লিংক।'
+      : 'Verified destinations for class routines, course offers, student portals, official documents, and career services.'}
+    crumbs={[{ label: copy.nav.resources }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      {groups.map((group) => {
+        const items = resources.filter((r) => r.category === group.key);
+        return (
+          <div style="margin-bottom: 2.5rem;">
+            <h2 style="margin-bottom: 1rem;">{group.title}</h2>
+            <div class="grid grid-3">
+              {items.map((item) => (
+                <article class="card">
+                  <div class="card-meta">
+                    <span class="badge">{item.langBadge}</span>
+                  </div>
+                  <h3>{t(item.title, lang)}</h3>
+                  <p class="muted" style="font-size: 0.92rem;">{t(item.summary, lang)}</p>
+                  <div class="card-actions">
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">
+                      {isBn ? 'লিংক খুলুন ↗' : 'Open resource ↗'}
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

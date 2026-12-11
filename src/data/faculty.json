@@ -1,0 +1,203 @@
+[
+  {
+    "id": "md-salah-uddin",
+    "name": {
+      "en": "Md. Salah Uddin",
+      "bn": "মোঃ সালাহ উদ্দিন"
+    },
+    "role": {
+      "en": "Assistant Professor & Head",
+      "bn": "সহকারী অধ্যাপক ও বিভাগীয় প্রধান"
+    },
+    "isHead": true,
+    "status": null,
+    "image": "/images/salah-uddin.jpg",
+    "width": 100,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "shaikh-muhammad-allayear",
+    "name": {
+      "en": "Shaikh Muhammad Allayear",
+      "bn": "শেখ মুহাম্মদ আল্লাইয়ার"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/shaikh-muhammad-allayear.jpg",
+    "width": 100,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "md-kabirul-islam",
+    "name": {
+      "en": "Md Kabirul Islam",
+      "bn": "মোঃ কবিরুল ইসলাম"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/kabirul-islam.jpg",
+    "width": 111,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "arif-ahmed",
+    "name": {
+      "en": "Arif Ahmed",
+      "bn": "আরিফ আহমেদ"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/arif-ahmed.jpg",
+    "width": 95,
+    "height": 115,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "md-samaun-hasan",
+    "name": {
+      "en": "Md. Samaun Hasan",
+      "bn": "মোঃ সামাউন হাসান"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/samaun-hasan.jpg",
+    "width": 112,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "mizanur-rahman",
+    "name": {
+      "en": "Mizanur Rahman",
+      "bn": "মিজানুর রহমান"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/mizanur-rahman.png",
+    "width": 100,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "kazi-jahid-hasan",
+    "name": {
+      "en": "Kazi Jahid Hasan",
+      "bn": "কাজী জাহিদ হাসান"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/kazi-jahid-hasan.jpg",
+    "width": 120,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "apurba-ghosh",
+    "name": {
+      "en": "Apurba Ghosh",
+      "bn": "অপূর্ব ঘোষ"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/apurba-ghosh.jpg",
+    "width": 104,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "mirza-mohtashim-alam",
+    "name": {
+      "en": "Mirza Mohtashim Alam",
+      "bn": "মির্জা মোহতাসিম আলম"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": {
+      "en": "On Study Leave",
+      "bn": "শিক্ষা ছুটিতে"
+    },
+    "image": "/images/mirza-mohtashim-alam.jpg",
+    "width": 106,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "s-m-monowar-kayser",
+    "name": {
+      "en": "S M Monowar Kayser",
+      "bn": "এস এম মনোয়ার কায়সার"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/monowar-kayser.jpg",
+    "width": 93,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  },
+  {
+    "id": "md-shafikul-islam",
+    "name": {
+      "en": "Md Shafikul Islam",
+      "bn": "মোঃ শফিকুল ইসলাম"
+    },
+    "role": {
+      "en": "Faculty Member (see official profile for rank)",
+      "bn": "অনুষদ সদস্য (পদবির জন্য অফিসিয়াল প্রোফাইল দেখুন)"
+    },
+    "isHead": false,
+    "status": null,
+    "image": "/images/shafikul-islam.jpg",
+    "width": 106,
+    "height": 120,
+    "profileUrl": "https://faculty.daffodilvarsity.edu.bd/teachers/mct.html",
+    "sourceCredit": "DIU Faculty Directory"
+  }
+]

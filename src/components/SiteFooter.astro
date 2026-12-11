@@ -1,0 +1,97 @@
+---
+import site from '../data/site.json';
+import BrandMark from './BrandMark.astro';
+import { localePath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = site[lang];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <BrandMark lang={lang} linked={false} />
+        <p class="muted" style="font-size: 0.875rem; margin-top: 0.85rem; margin-bottom: 0.9rem;">
+          {copy.faculty} · {copy.footer.campusAddress}
+        </p>
+        <a
+          class="btn btn-secondary btn-sm"
+          href={site.officialLinks.mctHome}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{copy.footer.officialSite}</span>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div>
+        <h3>{copy.footer.navigation}</h3>
+        <ul class="footer-list">
+          <li><a href={localePath(lang, '/about/')}>{copy.nav.about}</a></li>
+          <li><a href={localePath(lang, '/academics/')}>{copy.nav.academics}</a></li>
+          <li><a href={localePath(lang, '/faculty/')}>{copy.nav.faculty}</a></li>
+          <li><a href={localePath(lang, '/labs/')}>{copy.nav.labs}</a></li>
+          <li><a href={localePath(lang, '/notices/')}>{copy.nav.notices}</a></li>
+          <li><a href={localePath(lang, '/news/')}>{copy.nav.news}</a></li>
+          <li><a href={localePath(lang, '/events/')}>{copy.nav.events}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>{copy.footer.studentLinks}</h3>
+        <ul class="footer-list">
+          <li>
+            <a href={site.officialLinks.studentPortal} target="_blank" rel="noopener noreferrer">
+              {lang === 'bn' ? 'স্টুডেন্ট পোর্টাল (EN) ↗' : 'Student Portal ↗'}
+            </a>
+          </li>
+          <li>
+            <a href={site.officialLinks.elearn} target="_blank" rel="noopener noreferrer">
+              {lang === 'bn' ? 'ডিআইইউ ই-লার্ন (EN) ↗' : 'DIU e-Learn ↗'}
+            </a>
+          </li>
+          <li>
+            <a href={site.officialLinks.library} target="_blank" rel="noopener noreferrer">
+              {lang === 'bn' ? 'ডিআইইউ লাইব্রেরি (EN) ↗' : 'DIU Library ↗'}
+            </a>
+          </li>
+          <li>
+            <a href={site.officialLinks.routineSheet} target="_blank" rel="noopener noreferrer">
+              {lang === 'bn' ? 'ফল ২০২৬ ক্লাস রুটিন (EN) ↗' : 'Fall 2026 Class Routine ↗'}
+            </a>
+          </li>
+          <li>
+            <a href={localePath(lang, '/resources/')}>{copy.nav.resources}</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>{copy.footer.admissionsContact}</h3>
+        <ul class="footer-list">
+          <li><a href={localePath(lang, '/admissions/')}>{copy.nav.admissions}</a></li>
+          <li>
+            <a href={site.officialLinks.admissionPortal} target="_blank" rel="noopener noreferrer">
+              {copy.applyNow} ↗
+            </a>
+          </li>
+          <li><a href={localePath(lang, '/contact/')}>{copy.nav.contact}</a></li>
+          <li>
+            <a href={`mailto:${copy.footer.admissionsEmail}`}>{copy.footer.admissionsEmail}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{copy.footer.redesignNotice}</span>
+      <span>{copy.footer.copyright}</span>
+    </div>
+  </div>
+</footer>

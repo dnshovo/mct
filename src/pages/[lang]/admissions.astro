@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import { localePath, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'ভর্তি তথ্য · ডিআইইউ এমসিটি' : 'Admissions · DIU MCT'}
+  description={isBn
+    ? 'বি.এসসি. ইন এমসিটি ভর্তির যোগ্যতা, এসএসসি/এইচএসসি ও ডিপ্লোমা পথ, ফি, স্কলারশিপ, ক্রেডিট ট্রান্সফার এবং অনলাইন আবেদন।'
+    : 'Admissions pathways, published eligibility requirements, fee references, scholarships, credit transfer, and official DIU application portal.'}
+  routeSuffix="/admissions/"
+  activeNav="admissions"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'ভর্তি তথ্য' : 'Admissions'}
+    lead={isBn
+      ? 'ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির বি.এসসি. ইন মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি প্রোগ্রামে ভর্তির পথ ও অফিসিয়াল পোর্টাল।'
+      : 'Applicant pathways, published eligibility criteria, and official DIU links for the B.Sc. in Multimedia & Creative Technology.'}
+    crumbs={[{ label: copy.nav.admissions }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2" style="margin-bottom: 2rem;">
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'ভর্তির পথ ১' : 'Pathway 1'}</span>
+          <h2>{isBn ? 'এসএসসি ও এইচএসসি / সমমান' : 'SSC & HSC / Equivalent Pathway'}</h2>
+          <p class="muted">
+            {isBn
+              ? 'প্রকাশিত প্রোগ্রাম পেজ অনুযায়ী এসএসসি ও এইচএসসি উভয় পরীক্ষায় ন্যূনতম জিপিএ ২.৫ এবং ইংরেজিতে ন্যূনতম C গ্রেড প্রয়োজন।'
+              : 'The published program page specifies a minimum GPA of 2.5 in both SSC and HSC (or equivalent), with at least a C grade in English.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.bscProgram} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'অফিসিয়াল যোগ্যতা যাচাই করুন (EN) ↗' : 'Confirm Official Requirements ↗'}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="eyebrow">{isBn ? 'ভর্তির পথ ২' : 'Pathway 2'}</span>
+          <h2>{isBn ? 'চার বছর মেয়াদি ডিপ্লোমা' : 'Four-Year Diploma Pathway'}</h2>
+          <p class="muted">
+            {isBn
+              ? 'চার বছর মেয়াদি ডিপ্লোমা আবেদনকারীদের ক্ষেত্রে এসএসসি এবং ডিপ্লোমা উভয় ক্ষেত্রে ন্যূনতম ২.৫ জিপিএ/সিজিপিএ থাকতে হবে।'
+              : 'Four-year diploma holders require a minimum 2.5 in both SSC and their diploma program, subject to current intake verification.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.bscProgram} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'সমমান ও ইনটেক নিয়ম দেখুন (EN) ↗' : 'View Intake & Equivalents ↗'}
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="grid grid-3" style="margin-bottom: 2rem;">
+        <article class="card">
+          <h3>{isBn ? 'টিউশন ফি রেফারেন্স' : 'Tuition & Fees'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'প্রোগ্রাম পেজে মোট ৭,৪৪,১৫০ টাকা রেফারেন্স হিসেবে উল্লিখিত আছে। বর্তমান সেমিস্টারের ফি কাঠামো ডিআইইউ ভর্তি পোর্টাল থেকে নিশ্চিত করুন।'
+              : 'The program page lists BDT 744,150 as a source-dated total fee reference. Confirm the current fee schedule with DIU Admissions.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.bscProgram} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'প্রোগ্রাম ও ফি পেজ (EN) ↗' : 'Program & Fee Page ↗'}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>{isBn ? 'ওয়েভার ও স্কলারশিপ' : 'Waivers & Scholarships'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'মেধা, ফলাফল ও ডিআইইউ নীতিমালার ভিত্তিতে টিউশন ফি ওয়েভার ও স্কলারশিপের সুযোগ অফিসিয়াল ভর্তি পোর্টালে প্রকাশিত হয়।'
+              : 'Merit scholarships and tuition fee waivers follow university-wide DIU admissions policies for each intake.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.admissionPortal} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'ডিআইইউ ভর্তি পোর্টাল (EN) ↗' : 'DIU Admissions Portal ↗'}
+            </a>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>{isBn ? 'ক্রেডিট ট্রান্সফার ও প্রসপেক্টাস' : 'Credit Transfer & Guidebook'}</h3>
+          <p class="muted">
+            {isBn
+              ? 'ক্রেডিট ট্রান্সফারের নিয়মাবলি ডিআইইউ ভর্তি অফিস কর্তৃক নির্ধারিত। প্রোগ্রামের সাধারণ ধারণা পেতে বিভাগীয় গাইডবুক দেখুন।'
+              : 'Credit transfer eligibility is assessed by DIU Admissions. Review the published department guidebook for general orientation.'}
+          </p>
+          <div class="card-actions">
+            <a href={site.officialLinks.guidebook} target="_blank" rel="noopener noreferrer">
+              {isBn ? 'গাইডবুক পিডিএফ (EN) ↗' : 'Department Guidebook PDF ↗'}
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="callout" style="padding: 1.5rem;">
+        <div class="section-header" style="margin-bottom: 0;">
+          <div>
+            <h2>{isBn ? 'অনলাইনে আবেদন করুন' : 'Ready to Apply?'}</h2>
+            <p class="muted" style="margin-bottom: 0;">
+              {isBn
+                ? 'সব ধরনের আবেদন সরাসরি ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটির অফিসিয়াল অ্যাডমিশন পোর্টালের মাধ্যমে সম্পন্ন হয়।'
+                : 'All applications and intake deadlines are handled on the official DIU online admission portal.'}
+            </p>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+            <a class="btn btn-primary" href={site.officialLinks.admissionPortal} target="_blank" rel="noopener noreferrer">
+              {copy.applyNow} ↗
+            </a>
+            <a class="btn btn-secondary" href={localePath(lang, '/contact/')}>
+              {isBn ? 'যোগাযোগ তথ্য' : 'Contact Admissions'}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

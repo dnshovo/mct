@@ -1,0 +1,87 @@
+---
+import { sitePath } from '../../lib/i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import news from '../../data/news.json';
+import { formatDateDhaka, t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+
+const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'সংবাদ · ডিআইইউ এমসিটি' : 'News · DIU MCT'}
+  description={isBn
+    ? 'মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগের যাচাইকৃত সংবাদ ও ইন্ডাস্ট্রি সহযোগিতা।'
+    : 'Verified dated news, competitions, and industry collaborations from the DIU Department of Multimedia & Creative Technology.'}
+  routeSuffix="/news/"
+  activeNav="news"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'বিভাগীয় সংবাদ' : 'Department News'}
+    lead={isBn
+      ? 'ডিআইইউ নিউজ ও অফিসিয়াল মাধ্যমে প্রকাশিত এমসিটি বিভাগের উল্লেখযোগ্য সংবাদ ও অর্জন।'
+      : 'Verified department stories, competitions, and MoU announcements published newest first.'}
+    crumbs={[
+      { label: copy.nav.updates },
+      { label: copy.nav.news }
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {sortedNews.map((item, idx) => (
+          <article class="card" data-reveal="up" style={`--stagger-index: ${idx};`}>
+            {item.image && (
+              <div class="card-media" style="aspect-ratio: 1150 / 385;">
+                <img
+                  src={sitePath(item.image)}
+                  width={item.width || 1150}
+                  height={item.height || 385}
+                  alt={item.alt ? t(item.alt, lang) : t(item.title, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div class="card-meta">
+              <span class="badge">{t(item.tag, lang)}</span>
+              <time datetime={item.date}>{formatDateDhaka(item.date, lang)}</time>
+            </div>
+            <h2>{t(item.title, lang)}</h2>
+            <p class="muted">{t(item.summary, lang)}</p>
+            <div class="card-actions">
+              <a class="link-arrow link-arrow-compact" href={item.sourceUrl} target="_blank" rel="noopener noreferrer">
+                <span>{t(item.sourceLabel, lang)}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <span class="photo-credit" style="margin-top: 0;">{item.sourceCredit}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="callout" style="margin-top: 2rem;">
+        <p style="margin-bottom: 0;">
+          {isBn
+            ? 'বিশ্ববিদ্যালয়ের আরও সংবাদ পড়তে ভিজিট করুন: '
+            : 'Browse university-wide announcements on '}
+          <a href={site.officialLinks.diuNews} target="_blank" rel="noopener noreferrer">
+            {isBn ? 'ডিআইইউ নিউজ পোর্টাল (EN) ↗' : 'DIU News Portal ↗'}
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

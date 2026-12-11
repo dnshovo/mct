@@ -1,0 +1,124 @@
+---
+import { sitePath } from '../../lib/i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import faculty from '../../data/faculty.json';
+import { t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+
+const head = faculty.find((f) => f.isHead);
+const members = faculty.filter((f) => !f.isHead);
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'অনুষদ সদস্যবৃন্দ · ডিআইইউ এমসিটি' : 'Faculty · DIU MCT'}
+  description={isBn
+    ? 'মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগের বিভাগীয় প্রধান ও অনুষদ সদস্যদের তালিকা ও অফিসিয়াল প্রোফাইল লিংক।'
+    : 'Department Head and faculty directory for the DIU Department of Multimedia & Creative Technology.'}
+  routeSuffix="/faculty/"
+  activeNav="faculty"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'অনুষদ সদস্যবৃন্দ' : 'Faculty Directory'}
+    lead={isBn
+      ? 'এমসিটি বিভাগের শিক্ষকবৃন্দ। বর্তমান পদবি ও সম্পূর্ণ একাডেমিক প্রোফাইলের জন্য অফিসিয়াল ডিআইইউ ফ্যাকাল্টি ডিরেক্টরি দেখুন।'
+      : 'Faculty members of the Department of Multimedia & Creative Technology. Visit the official DIU directory for current ranks and full profiles.'}
+    crumbs={[{ label: copy.nav.faculty }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      {head && (
+        <div style="margin-bottom: 2.25rem;">
+          <span class="eyebrow">{isBn ? 'বিভাগীয় প্রধান' : 'Department Head'}</span>
+          <article class="faculty-card" style="max-width: 640px;">
+            <div class="faculty-avatar">
+              <img
+                src={sitePath(head.image)}
+                width={head.width}
+                height={head.height}
+                alt={t(head.name, lang)}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div>
+              <h2 style="font-size: 1.3rem; margin-bottom: 0.25rem;">{t(head.name, lang)}</h2>
+              <p class="muted" style="margin-bottom: 0.65rem;">{t(head.role, lang)}</p>
+              <a href={head.profileUrl} target="_blank" rel="noopener noreferrer">
+                {isBn ? 'অফিসিয়াল ফ্যাকাল্টি প্রোফাইল (EN) ↗' : 'Official Faculty Profile ↗'}
+              </a>
+            </div>
+          </article>
+        </div>
+      )}
+
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">{isBn ? 'শিক্ষকমণ্ডলী' : 'Department Faculty'}</span>
+          <h2>{isBn ? 'অনুষদ তালিকা' : 'Faculty Members'}</h2>
+        </div>
+        <a
+          class="btn btn-secondary btn-sm"
+          href={site.officialLinks.facultyDirectory}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {isBn ? 'সম্পূর্ণ অফিসিয়াল ডিরেক্টরি (EN) ↗' : 'Full Official Directory ↗'}
+        </a>
+      </div>
+
+      <div class="grid grid-3">
+        {members.map((member) => (
+          <article class="faculty-card">
+            <div class="faculty-avatar">
+              <img
+                src={sitePath(member.image)}
+                width={member.width}
+                height={member.height}
+                alt={t(member.name, lang)}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div style="min-width: 0;">
+              <h3 style="margin-bottom: 0.25rem;">{t(member.name, lang)}</h3>
+              <p class="muted" style="font-size: 0.875rem; margin-bottom: 0.45rem;">
+                {t(member.role, lang)}
+              </p>
+              {member.status && (
+                <p style="margin-bottom: 0.5rem;">
+                  <span class="badge badge-warn">{t(member.status, lang)}</span>
+                </p>
+              )}
+              <a
+                href={member.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style="font-size: 0.875rem;"
+              >
+                {isBn ? 'অফিসিয়াল প্রোফাইল (EN) ↗' : 'Official profile ↗'}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p class="photo-credit" style="margin-top: 1.5rem;">
+        {isBn
+          ? 'ছবি ও তালিকা সূত্র: ডিআইইউ অফিসিয়াল ফ্যাকাল্টি ডিরেক্টরি। প্রকাশের আগে অফিসিয়াল প্রোফাইল থেকে বর্তমান পদবি যাচাই করুন।'
+          : 'Portraits source: DIU Official Faculty Directory. Verify current academic ranks on official profiles.'}
+      </p>
+    </div>
+  </section>
+</BaseLayout>

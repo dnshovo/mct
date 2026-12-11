@@ -1,0 +1,107 @@
+---
+import { sitePath } from '../../lib/i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import site from '../../data/site.json';
+import labs from '../../data/labs.json';
+import { t, type Lang } from '../../lib/i18n';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'en' } }, { params: { lang: 'bn' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const isBn = lang === 'bn';
+const copy = site[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isBn ? 'ল্যাব ও স্টুডিও · ডিআইইউ এমসিটি' : 'Labs & Studios · DIU MCT'}
+  description={isBn
+    ? 'থ্রিডি অ্যানিমেশন, ভিজ্যুয়াল আর্টস, গেম ও এআর/ভিআর, প্রফেশনাল ডেভেলপমেন্ট, ইনোভেশন এবং ফিল্ম স্টুডিওসহ ৭টি ল্যাব সুবিধা।'
+    : 'Seven specialized facilities in the DIU Department of Multimedia & Creative Technology: animation, visual arts, game & AR/VR, innovation, and film studio.'}
+  routeSuffix="/labs/"
+  activeNav="labs"
+>
+  <PageHeader
+    lang={lang}
+    title={isBn ? 'ল্যাব ও স্টুডিও' : 'Labs & Studios'}
+    lead={isBn
+      ? 'মাল্টিমিডিয়া অ্যান্ড ক্রিয়েটিভ টেকনোলজি বিভাগের সাতটি বিশেষায়িত ল্যাব ও স্টুডিও সুবিধা।'
+      : 'Seven specialized labs and studio spaces supporting hands-on creative technology learning at Daffodil Smart City.'}
+    crumbs={[{ label: copy.nav.labs }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid-2">
+        {labs.map((lab, idx) => (
+          <article class="card" data-reveal="up" style={`--stagger-index: ${idx % 4};`}>
+            {lab.image ? (
+              <div class="card-media">
+                <img
+                  src={sitePath(lab.image)}
+                  width={lab.width || 950}
+                  height={lab.height || 633}
+                  alt={t(lab.alt, lang)}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            ) : (
+              <div
+                class="card-media"
+                style="display: flex; align-items: center; justify-content: center; padding: 1.5rem; text-align: center;"
+              >
+                <span class="muted" style="font-size: 0.9rem;">
+                  {isBn
+                    ? 'ছবি অফিসিয়াল গ্যালারিতে উপলব্ধ'
+                    : 'View official DIU lab listing for gallery media'}
+                </span>
+              </div>
+            )}
+
+            <div class="card-meta">
+              <span class="badge">{t(lab.location, lang)}</span>
+            </div>
+            <h2>{t(lab.name, lang)}</h2>
+            <p class="muted">{t(lab.summary, lang)}</p>
+
+            {lab.note && (
+              <p class="callout" style="font-size: 0.85rem; margin-bottom: 0;">
+                {t(lab.note, lang)}
+              </p>
+            )}
+
+            {lab.secondaryImage && (
+              <figure style="margin: 0.5rem 0 0;">
+                <div class="card-media" style="aspect-ratio: 16 / 9;">
+                  <img
+                    src={sitePath(lab.secondaryImage)}
+                    width={lab.secondaryWidth || 950}
+                    height={lab.secondaryHeight || 633}
+                    alt={lab.secondaryAlt ? t(lab.secondaryAlt, lang) : ''}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption class="photo-credit">
+                  {isBn ? 'এআর/ভিআর ডেমো · ডিআইইউ এমসিটি' : 'AR/VR demonstration · DIU MCT'}
+                </figcaption>
+              </figure>
+            )}
+
+            <div class="card-actions">
+              <a class="link-arrow link-arrow-compact" href={lab.sourceUrl} target="_blank" rel="noopener noreferrer">
+                <span>{isBn ? 'অফিসিয়াল ল্যাব পেজ (EN)' : 'Official Lab Page'}</span>
+                <span class="arrow" aria-hidden="true">↗</span>
+              </a>
+              <span class="photo-credit" style="margin-top: 0;">{lab.sourceCredit}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

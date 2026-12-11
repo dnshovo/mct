@@ -1,0 +1,51 @@
+---
+import { sitePath } from '../lib/i18n';
+import site from '../data/site.json';
+import { localePath, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  linked?: boolean;
+  compact?: boolean;
+  eager?: boolean;
+}
+
+const { lang, linked = true, compact = false, eager = false } = Astro.props;
+const copy = site[lang];
+---
+
+{linked ? (
+  <a class={`brand-lockup ${compact ? 'brand-lockup-compact' : ''}`} href={localePath(lang, '/')}>
+    <img
+      class="brand-logo"
+      src={sitePath('/images/mct-logo.webp')}
+      width="42"
+      height="42"
+      alt=""
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="brand-text">
+      <span class="brand-mark">{copy.shortBrand}</span>
+      <span class="brand-sub">{copy.department}</span>
+      {!compact && <span class="brand-uni">{copy.university}</span>}
+    </span>
+  </a>
+) : (
+  <div class={`brand-lockup ${compact ? 'brand-lockup-compact' : ''}`}>
+    <img
+      class="brand-logo"
+      src={sitePath('/images/mct-logo.webp')}
+      width="42"
+      height="42"
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+    <span class="brand-text">
+      <span class="brand-mark">{copy.shortBrand}</span>
+      <span class="brand-sub">{copy.department}</span>
+      {!compact && <span class="brand-uni">{copy.university}</span>}
+    </span>
+  </div>
+)}

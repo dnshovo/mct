@@ -1,0 +1,200 @@
+[
+  {
+    "id": "3d-animation-lab-1",
+    "featured": true,
+    "name": {
+      "en": "3D Animation Lab 1",
+      "bn": "থ্রিডি অ্যানিমেশন ল্যাব ১"
+    },
+    "location": {
+      "en": "Room 1018, Knowledge Tower (AB-04)",
+      "bn": "রুম ১০১৮, নলেজ টাওয়ার (AB-04)"
+    },
+    "summary": {
+      "en": "Dedicated studio for 3D modeling, character rigging, keyframe animation, and rendering.",
+      "bn": "থ্রিডি মডেলিং, ক্যারেক্টার রিগিং, অ্যানিমেশন এবং রেন্ডারিং অনুশীলনের জন্য নির্ধারিত ল্যাব।"
+    },
+    "note": null,
+    "image": "/images/animation-lab-1.webp",
+    "width": 950,
+    "height": 633,
+    "alt": {
+      "en": "Students working at dual-display workstations inside 3D Animation Lab 1",
+      "bn": "থ্রিডি অ্যানিমেশন ল্যাব ১-এ শিক্ষার্থীদের কাজের দৃশ্য"
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct",
+    "sourceCredit": "DIU MCT Lab Gallery"
+  },
+  {
+    "id": "visual-arts-communication-lab",
+    "featured": false,
+    "name": {
+      "en": "Visual Arts and Communication Lab",
+      "bn": "ভিজ্যুয়াল আর্টস অ্যান্ড কমিউনিকেশন ল্যাব"
+    },
+    "location": {
+      "en": "Room 1019, Knowledge Tower (AB-04)",
+      "bn": "রুম ১০১৯, নলেজ টাওয়ার (AB-04)"
+    },
+    "summary": {
+      "en": "Supports graphic design, visual storytelling, illustration, and communication design coursework.",
+      "bn": "গ্রাফিক ডিজাইন, ভিজ্যুয়াল স্টোরিটেলিং, ইলাস্ট্রেশন ও কমিউনিকেশন ডিজাইন কোর্সের জন্য ব্যবহৃত।"
+    },
+    "note": {
+      "en": "Dedicated lab photo pending collection; view the official DIU lab listing for current gallery media.",
+      "bn": "স্বতন্ত্র ল্যাব ছবি সংযোজন অপেক্ষমাণ; অফিসিয়াল ল্যাব পেজে বিস্তারিত দেখুন।"
+    },
+    "image": null,
+    "width": null,
+    "height": null,
+    "alt": {
+      "en": "",
+      "bn": ""
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct/visual_arts_and_communication_lab",
+    "sourceCredit": "DIU MCT Lab Directory"
+  },
+  {
+    "id": "game-ar-vr-lab",
+    "featured": true,
+    "name": {
+      "en": "Game and AR/VR Development Lab",
+      "bn": "গেম অ্যান্ড এআর/ভিআর ডেভেলপমেন্ট ল্যাব"
+    },
+    "location": {
+      "en": "Room 1015, Knowledge Tower (AB-04)",
+      "bn": "রুম ১০১৫, নলেজ টাওয়ার (AB-04)"
+    },
+    "summary": {
+      "en": "Equipped for interactive game design, real-time engines, and augmented/virtual reality prototyping.",
+      "bn": "ইন্টারঅ্যাক্টিভ গেম ডিজাইন, রিয়েল-টাইম ইঞ্জিন এবং এআর/ভিআর প্রোটোটাইপিংয়ের জন্য নির্ধারিত ল্যাব।"
+    },
+    "note": null,
+    "image": "/images/game-lab.webp",
+    "width": 950,
+    "height": 633,
+    "alt": {
+      "en": "Workstations and immersive development setup in the Game and AR/VR Development Lab",
+      "bn": "গেম অ্যান্ড এআর/ভিআর ডেভেলপমেন্ট ল্যাবের ওয়ার্কস্টেশন ও কাজের পরিবেশ"
+    },
+    "secondaryImage": "/images/vr-demo.webp",
+    "secondaryWidth": 950,
+    "secondaryHeight": 633,
+    "secondaryAlt": {
+      "en": "Student testing a virtual reality headset in the MCT immersive media lab",
+      "bn": "ভার্চুয়াল রিয়েলিটি হেডসেট ব্যবহার করে শিক্ষার্থীর প্রদর্শনী"
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct/game-and-ar-vr-development-lab",
+    "sourceCredit": "DIU MCT Lab Gallery"
+  },
+  {
+    "id": "3d-animation-lab-2",
+    "featured": false,
+    "name": {
+      "en": "3D Animation Lab 2",
+      "bn": "থ্রিডি অ্যানিমেশন ল্যাব ২"
+    },
+    "location": {
+      "en": "Knowledge Tower (AB-04) · Listed as Room 1018",
+      "bn": "নলেজ টাওয়ার (AB-04) · তালিকাভুক্ত রুম ১০১৮"
+    },
+    "summary": {
+      "en": "Additional workstation lab supporting 3D production, motion graphics, and rendering pipelines.",
+      "bn": "থ্রিডি প্রোডাকশন, মোশন গ্রাফিক্স ও রেন্ডারিং কাজের জন্য অতিরিক্ত কম্পিউটিং ল্যাব।"
+    },
+    "note": {
+      "en": "Note: The official directory lists Room 1018 for both Animation Lab 1 and Lab 2; verify room number on campus.",
+      "bn": "বিঃদ্রঃ অফিসিয়াল তালিকায় ল্যাব ১ ও ২ উভয়ের জন্যই রুম ১০১৮ উল্লেখ আছে; ক্যাম্পাসে রুম নম্বর যাচাই করুন।"
+    },
+    "image": "/images/animation-lab-2.webp",
+    "width": 950,
+    "height": 633,
+    "alt": {
+      "en": "Rows of workstations inside 3D Animation Lab 2 at Daffodil International University",
+      "bn": "থ্রিডি অ্যানিমেশন ল্যাব ২-এর সারিবদ্ধ কম্পিউটার ওয়ার্কস্টেশন"
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct/threed-animation-lab-two",
+    "sourceCredit": "DIU MCT Lab Gallery"
+  },
+  {
+    "id": "professional-development-lab",
+    "featured": true,
+    "name": {
+      "en": "Professional Development Lab",
+      "bn": "প্রফেশনাল ডেভেলপমেন্ট ল্যাব"
+    },
+    "location": {
+      "en": "Room 1020, Knowledge Tower (AB-04)",
+      "bn": "রুম ১০২০, নলেজ টাওয়ার (AB-04)"
+    },
+    "summary": {
+      "en": "Workspace for portfolio development, UI/UX reviews, collaborative projects, and departmental workshops.",
+      "bn": "পোর্টফোলিও তৈরি, ইউআই/ইউএক্স পর্যালোচনা, দলগত প্রকল্প ও কর্মশালার জন্য ব্যবহৃত ল্যাব।"
+    },
+    "note": null,
+    "image": "/images/professional-development.webp",
+    "width": 950,
+    "height": 633,
+    "alt": {
+      "en": "Students collaborating in the Professional Development Lab",
+      "bn": "প্রফেশনাল ডেভেলপমেন্ট ল্যাবে শিক্ষার্থীদের দলগত কাজ"
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct/professional_development_lab",
+    "sourceCredit": "DIU MCT Lab Gallery"
+  },
+  {
+    "id": "innovation-lab",
+    "featured": false,
+    "name": {
+      "en": "Innovation Lab",
+      "bn": "ইনোভেশন ল্যাব"
+    },
+    "location": {
+      "en": "Bonomaya, Daffodil Smart City",
+      "bn": "বনমায়া, ড্যাফোডিল স্মার্ট সিটি"
+    },
+    "summary": {
+      "en": "Supports creative experimentation, interdisciplinary prototyping, and applied multimedia research.",
+      "bn": "সৃজনশীল পরীক্ষা-নিরীক্ষা, প্রোটোটাইপিং এবং মাল্টিমিডিয়া গবেষণার জন্য নির্ধারিত ল্যাব।"
+    },
+    "note": null,
+    "image": "/images/innovation-lab.webp",
+    "width": 950,
+    "height": 598,
+    "alt": {
+      "en": "Interior workspace of the MCT Innovation Lab",
+      "bn": "এমসিটি ইনোভেশন ল্যাবের অভ্যন্তরীণ কর্মক্ষেত্র"
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct/innovation_lab",
+    "sourceCredit": "DIU MCT Lab Gallery"
+  },
+  {
+    "id": "film-studio-media-lab",
+    "featured": false,
+    "name": {
+      "en": "Film Studio / Media Lab",
+      "bn": "ফিল্ম স্টুডিও / মিডিয়া ল্যাব"
+    },
+    "location": {
+      "en": "Gym Building, Daffodil Smart City",
+      "bn": "জিম বিল্ডিং, ড্যাফোডিল স্মার্ট সিটি"
+    },
+    "summary": {
+      "en": "Production studio space at Daffodil Smart City; approved equipment and usage description pending department confirmation.",
+      "bn": "ড্যাফোডিল স্মার্ট সিটিতে অবস্থিত প্রোডাকশন স্টুডিও; অনুমোদিত বিবরণ বিভাগীয়ভাবে নিশ্চিতকরণ অপেক্ষমাণ।"
+    },
+    "note": {
+      "en": "Published name, location, and studio photo shown while awaiting an updated official description.",
+      "bn": "অফিসিয়াল বিবরণ হালনাগাদ না হওয়া পর্যন্ত প্রকাশিত নাম, অবস্থান ও স্টুডিওর ছবি প্রদর্শিত হচ্ছে।"
+    },
+    "image": "/images/film-studio.webp",
+    "width": 950,
+    "height": 618,
+    "alt": {
+      "en": "Lighting and production setup inside the MCT Film Studio and Media Lab",
+      "bn": "ফিল্ম স্টুডিও ও মিডিয়া ল্যাবের আলোকসজ্জা ও প্রোডাকশন সেটআপ"
+    },
+    "sourceUrl": "https://daffodilvarsity.edu.bd/lab-facilities/mct/film-studio-media-lab",
+    "sourceCredit": "DIU MCT Lab Gallery"
+  }
+]

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "news-2024-05-26-ai-hackathon",
+    "date": "2024-05-26",
+    "tag": {
+      "en": "Competition",
+      "bn": "প্রতিযোগিতা"
+    },
+    "title": {
+      "en": "DIU Hosts First Multimedia AI Hackathon in Bangladesh",
+      "bn": "বাংলাদেশে প্রথম মাল্টিমিডিয়া এআই হ্যাকাথন আয়োজন করলো ডিআইইউ"
+    },
+    "summary": {
+      "en": "Daffodil International University hosted the country's first Multimedia AI Hackathon, bringing creative technology students together around AI-assisted media workflows.",
+      "bn": "ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি দেশে প্রথমবারের মতো মাল্টিমিডিয়া এআই হ্যাকাথন আয়োজন করে, যেখানে শিক্ষার্থীরা এআই-ভিত্তিক মিডিয়া প্রকল্পে অংশ নেয়।"
+    },
+    "image": "/images/ai-hackathon.jpg",
+    "width": 1150,
+    "height": 385,
+    "alt": {
+      "en": "Banner photo from the Multimedia AI Hackathon at Daffodil International University",
+      "bn": "ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটিতে মাল্টিমিডিয়া এআই হ্যাকাথনের ছবি"
+    },
+    "sourceUrl": "https://news.daffodilvarsity.edu.bd/news/daffodil-international-university-hosts-first-multimedia-ai-hackathon-in-bangladesh-2",
+    "sourceLabel": {
+      "en": "Read DIU News article (EN)",
+      "bn": "ডিআইইউ নিউজ প্রতিবেদন পড়ুন (EN)"
+    },
+    "sourceCredit": "DIU News"
+  },
+  {
+    "id": "news-2022-09-04-basis-mou",
+    "date": "2022-09-04",
+    "tag": {
+      "en": "Industry Collaboration",
+      "bn": "ইন্ডাস্ট্রি সহযোগিতা"
+    },
+    "title": {
+      "en": "MCT Department Signs MoU with Nine BASIS Member Companies",
+      "bn": "বেসিসের ৯টি প্রতিষ্ঠানের সঙ্গে এমসিটি বিভাগের সমঝোতা স্মারক স্বাক্ষর"
+    },
+    "summary": {
+      "en": "The Department of Multimedia & Creative Technology formalized industry collaboration with nine BASIS member companies to strengthen internships and career readiness.",
+      "bn": "ইন্টার্নশিপ ও ইন্ডাস্ট্রি-সংশ্লিষ্ট দক্ষতা বাড়াতে বেসিসভুক্ত ৯টি প্রতিষ্ঠানের সঙ্গে এমসিটি বিভাগ সমঝোতা স্মারক স্বাক্ষর করে।"
+    },
+    "image": null,
+    "sourceUrl": "https://www.linkedin.com/posts/daffodil-international-university_mct-department-of-diu-signs-mou-with-9-activity-6972193942264049664-mNLr",
+    "sourceLabel": {
+      "en": "View DIU LinkedIn announcement (EN)",
+      "bn": "ডিআইইউ লিংকডইন ঘোষণা দেখুন (EN)"
+    },
+    "sourceCredit": "DIU Official LinkedIn"
+  },
+  {
+    "id": "news-2018-05-21-daffodil-multimedia-mou",
+    "date": "2018-05-21",
+    "tag": {
+      "en": "Archive",
+      "bn": "আর্কাইভ"
+    },
+    "title": {
+      "en": "Department of MCT Signs MoU with Daffodil Multimedia Limited",
+      "bn": "ড্যাফোডিল মাল্টিমিডিয়া লিমিটেডের সঙ্গে এমসিটি বিভাগের সমঝোতা স্মারক"
+    },
+    "summary": {
+      "en": "Historical archive item documenting an industry partnership agreement between MCT and Daffodil Multimedia Limited.",
+      "bn": "এমসিটি বিভাগ ও ড্যাফোডিল মাল্টিমিডিয়া লিমিটেডের মধ্যকার সহযোগিতা চুক্তির আর্কাইভ সংবাদ।"
+    },
+    "image": null,
+    "sourceUrl": "https://news.daffodilvarsity.edu.bd/news/department-of-multimedia-and-creative-technology-mct-signs-mou-with-daffodil-multimedia-limited",
+    "sourceLabel": {
+      "en": "Read DIU News archive (EN)",
+      "bn": "ডিআইইউ নিউজ আর্কাইভ পড়ুন (EN)"
+    },
+    "sourceCredit": "DIU News"
+  }
+]
